@@ -5,7 +5,7 @@ import { evaluateAuthorizationHealth } from './evaluateAuthorizationHealth.js';
 const activeAuthorization = {
   tenantId: 'tenant-1',
   projectId: 'project-1',
-  environment: 'production',
+  environmentId: 'production',
   actorId: 'actor-1',
   provider: 'linkedin',
   authorizationId: 'authorization-1',

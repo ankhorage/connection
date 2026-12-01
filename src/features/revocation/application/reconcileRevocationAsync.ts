@@ -36,17 +36,9 @@ export const reconcileRevocationAsync = async (
   );
 };
 
-interface RevocationOperation {
+interface RevocationOperation extends AuthorizedTargetRef {
   readonly effectId: string;
-  readonly tenantId: string;
-  readonly projectId: string;
-  readonly environment: string;
-  readonly actorId: string;
-  readonly provider: string;
   readonly authorizationId: string;
-  readonly connectionId: string;
-  readonly accountId: string;
-  readonly targetId: string;
 }
 
 interface RevocationRecord {
@@ -60,17 +52,9 @@ type RevocationResult =
   | { readonly status: 'revocation-pending' }
   | { readonly status: 'revoked'; readonly receipt: VerifiedRevocationReceipt };
 
-interface VerifiedRevocationReceipt {
+interface VerifiedRevocationReceipt extends AuthorizedTargetRef {
   readonly effectId: string;
-  readonly tenantId: string;
-  readonly projectId: string;
-  readonly environment: string;
-  readonly actorId: string;
-  readonly provider: string;
   readonly authorizationId: string;
-  readonly connectionId: string;
-  readonly accountId: string;
-  readonly targetId: string;
 }
 
 interface RevocationDependencies {
@@ -162,7 +146,7 @@ const assertExactOperation = (
     persisted.effectId !== requested.effectId ||
     persisted.tenantId !== requested.tenantId ||
     persisted.projectId !== requested.projectId ||
-    persisted.environment !== requested.environment ||
+    persisted.environmentId !== requested.environmentId ||
     persisted.actorId !== requested.actorId ||
     persisted.provider !== requested.provider ||
     persisted.authorizationId !== requested.authorizationId ||
@@ -181,7 +165,7 @@ const assertCompleteOperation = (operation: RevocationOperation): void => {
       operation.effectId,
       operation.tenantId,
       operation.projectId,
-      operation.environment,
+      operation.environmentId,
       operation.actorId,
       operation.provider,
       operation.authorizationId,
@@ -231,7 +215,7 @@ const toVerifiedReceipt = (
     effectId,
     tenantId,
     projectId,
-    environment,
+    environmentId,
     actorId,
     provider,
     authorizationId,
@@ -246,7 +230,7 @@ const toVerifiedReceipt = (
       effectId,
       tenantId,
       projectId,
-      environment,
+      environmentId,
       actorId,
       provider,
       authorizationId,
@@ -256,3 +240,4 @@ const toVerifiedReceipt = (
     },
   };
 };
+import type { AuthorizedTargetRef } from '../../../types/target.js';

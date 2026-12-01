@@ -38,16 +38,8 @@ export const evaluateAuthorizationHealth = (
   return { status: 'active' };
 };
 
-interface AuthorizationHealthSnapshot {
-  readonly tenantId: string;
-  readonly projectId: string;
-  readonly environment: string;
-  readonly actorId: string;
-  readonly provider: string;
+interface AuthorizationHealthSnapshot extends AuthorizedTargetRef {
   readonly authorizationId: string;
-  readonly connectionId: string;
-  readonly accountId: string;
-  readonly targetId: string;
   readonly confirmed: boolean;
   readonly providerStatus: 'active' | 'expired' | 'revoked' | 'reconnect-required' | 'unavailable';
   readonly grantedScopes: readonly string[];
@@ -65,7 +57,7 @@ const hasCompleteBinding = (authorization: AuthorizationHealthSnapshot): boolean
   [
     authorization.tenantId,
     authorization.projectId,
-    authorization.environment,
+    authorization.environmentId,
     authorization.actorId,
     authorization.provider,
     authorization.authorizationId,
@@ -73,3 +65,4 @@ const hasCompleteBinding = (authorization: AuthorizationHealthSnapshot): boolean
     authorization.accountId,
     authorization.targetId,
   ].every((value) => value.trim().length > 0);
+import type { AuthorizedTargetRef } from '../../../types/target.js';
