@@ -6,7 +6,15 @@
 
 Package: `@ankhorage/connection`
 
-No package description is declared.
+Title: @ankhorage/connection
+
+Provider-neutral connection metadata and access eligibility for external accounts.
+
+Purpose: Give applications a credential-free, provider-isolated boundary for deciding whether an existing external connection meets requested provider and scope requirements.
+
+## Scope and boundaries
+
+No additional scope or architecture facts are declared.
 
 ## Task authority and scope
 
