@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_evaluateAuthorizationHealth as evaluateAuthorizationHealth
+  participant participant_hasCompleteBinding as hasCompleteBinding
+  participant_evaluateAuthorizationHealth->>participant_hasCompleteBinding: hasCompleteBinding()
+  participant_hasCompleteBinding-->>participant_evaluateAuthorizationHealth: return

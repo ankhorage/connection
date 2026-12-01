@@ -1,5 +1,12 @@
 # @ankhorage/connection
 
+## 0.3.0
+
+### Minor Changes
+
+- 9c869ae: Expose credential-free authorization health and durable, exact target-bound revocation reconciliation APIs.
+- f503ee7: Add provider-neutral delegated authorization lifecycle APIs for bound Connect, Reconnect, Refresh, and Disconnect coordination through a trusted host adapter.
+
 ## 0.2.0
 
 ### Minor Changes

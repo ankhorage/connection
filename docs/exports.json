@@ -1,5 +1,150 @@
 [
   {
+    "name": "AuthorizationHealth",
+    "title": null,
+    "description": "Fail-closed authorization health result without credential material.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/lifecycle.ts",
+    "sourceLocation": {
+      "filePath": "src/types/lifecycle.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationHealthSnapshot",
+    "title": null,
+    "description": "Credential-free host confirmation for one exact external authorization and selected target.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/lifecycle.ts",
+    "sourceLocation": {
+      "filePath": "src/types/lifecycle.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AuthorizationProviderStatus"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "confirmed",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "grantedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "providerStatus",
+        "kind": "property",
+        "type": "AuthorizationProviderStatus",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationProviderStatus",
+    "title": null,
+    "description": "Host-confirmed provider state that can make an authorization unusable.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/lifecycle.ts",
+    "sourceLocation": {
+      "filePath": "src/types/lifecycle.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "AuthorizedConnectionRef",
     "title": null,
     "description": "An opaque, credential-free connection binding owned by one tenant, project, environment, and actor.",
@@ -252,6 +397,202 @@
     "structuredRows": []
   },
   {
+    "name": "cancelConnectAsync",
+    "title": null,
+    "description": "Cancel one still-pending attempt and ask the trusted host to retire its protocol state.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/cancelConnectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/cancelConnectAsync.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["DelegatedAuthorizationDependencies"],
+    "signatures": [
+      {
+        "label": "(dependencies: DelegatedAuthorizationDependencies, attemptId: string) => Promise<{ readonly status: \"cancelled\"; }>",
+        "parameters": [
+          {
+            "name": "attemptId",
+            "type": "string",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "dependencies",
+            "type": "DelegatedAuthorizationDependencies",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<{ readonly status: \"cancelled\"; }>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "completeConnectAsync",
+    "title": null,
+    "description": "Atomically consume a bound attempt and persist only the trusted adapter's opaque authorization result.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/completeConnectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/completeConnectAsync.ts",
+      "line": 10,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "ConnectionSnapshot",
+      "DelegatedAuthorizationCallback",
+      "DelegatedAuthorizationDependencies"
+    ],
+    "signatures": [
+      {
+        "label": "(dependencies: DelegatedAuthorizationDependencies, callback: DelegatedAuthorizationCallback) => Promise<ConnectionSnapshot | { readonly status: \"cancelled\"; }>",
+        "parameters": [
+          {
+            "name": "callback",
+            "type": "DelegatedAuthorizationCallback",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "dependencies",
+            "type": "DelegatedAuthorizationDependencies",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ConnectionSnapshot | { readonly status: \"cancelled\"; }>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CompletedDelegatedAuthorization",
+    "title": null,
+    "description": "Credential-free result from a host adapter after callback verification and secret persistence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AuthorizedTargetDescriptor", "DelegatedAuthorizationProvider"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationRevision",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "grantedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "DelegatedAuthorizationProvider",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targets",
+        "kind": "property",
+        "type": "readonly AuthorizedTargetDescriptor[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ConnectionAccessDecision",
     "title": null,
     "description": "A fail-closed eligibility result; it does not itself authorize a provider API call.",
@@ -398,6 +739,34 @@
     "structuredRows": []
   },
   {
+    "name": "ConnectionSnapshot",
+    "title": null,
+    "description": "Completed connection snapshot returned without plaintext credentials.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["ManagedConnection"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "connection",
+        "kind": "property",
+        "type": "ManagedConnection",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ConnectionTargetDiscoveryPort",
     "title": null,
     "description": "Host-owned provider discovery and current-target resolution boundary; credentials stay external.",
@@ -434,6 +803,419 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationAttempt",
+    "title": null,
+    "description": "Durable Connection-owned authorization attempt; it contains no callback secret or credential.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["DelegatedAuthorizationProvider"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "attemptId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expiresAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "DelegatedAuthorizationProvider",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "purpose",
+        "kind": "property",
+        "type": "\"connect\" | \"reconnect\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"cancelled\" | \"expired\" | \"pending\" | \"consumed\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationBinding",
+    "title": null,
+    "description": "Immutable initiating context for an external delegated authorization.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["DelegatedAuthorizationProvider"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "DelegatedAuthorizationProvider",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationCallback",
+    "title": null,
+    "description": "Opaque callback transport received by the trusted host after its protocol verification.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attemptId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "payload",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationChallenge",
+    "title": null,
+    "description": "Safe host challenge that may be returned to the initiating client.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attemptId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expiresAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationDependencies",
+    "title": null,
+    "description": "Explicit dependencies for Connection-owned delegated authorization orchestration.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 111,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "DelegatedAuthorizationRepositoryPort",
+      "TrustedDelegatedAuthorizationAdapter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "adapter",
+        "kind": "property",
+        "type": "TrustedDelegatedAuthorizationAdapter",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "now",
+        "kind": "property",
+        "type": "() => string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "DelegatedAuthorizationRepositoryPort",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationProvider",
+    "title": null,
+    "description": "Distinct delegated authorization identities supported by Connection.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DelegatedAuthorizationRepositoryPort",
+    "title": null,
+    "description": "Durable Connection state boundary; consuming an attempt and replacing a connection must be atomic.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 92,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["DelegatedAuthorizationAttempt", "ManagedConnection", "StartConnectInput"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cancelAttemptAsync",
+        "kind": "property",
+        "type": "(attemptId: string, now: string) => Promise<DelegatedAuthorizationAttempt | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "consumeAttemptAsync",
+        "kind": "property",
+        "type": "(attemptId: string, now: string) => Promise<DelegatedAuthorizationAttempt | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createAttemptAsync",
+        "kind": "property",
+        "type": "(input: StartConnectInput) => Promise<DelegatedAuthorizationAttempt>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "loadAttemptAsync",
+        "kind": "property",
+        "type": "(attemptId: string) => Promise<DelegatedAuthorizationAttempt | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "loadConnectionAsync",
+        "kind": "property",
+        "type": "(connectionId: string) => Promise<ManagedConnection | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveConnectionAsync",
+        "kind": "property",
+        "type": "(connection: ManagedConnection, expectedRevision: string | null) => Promise<ManagedConnection | null>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "disconnectConnectionAsync",
+    "title": null,
+    "description": "Disconnect an exact authorized target through the established durable revocation lifecycle.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/disconnectConnectionAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/disconnectConnectionAsync.ts",
+      "line": 9,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationDependencies", "RevocationOperation", "RevocationResult"],
+    "signatures": [
+      {
+        "label": "(dependencies: RevocationDependencies, operation: RevocationOperation) => Promise<RevocationResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "RevocationDependencies",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "operation",
+            "type": "RevocationOperation",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<RevocationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -474,6 +1256,46 @@
           }
         ],
         "returnType": "Promise<readonly TargetEligibilityDecision[]>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "evaluateAuthorizationHealth",
+    "title": null,
+    "description": "Classify a host-confirmed external authorization without exposing credentials or restoring removed grants.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/lifecycle/domain/evaluateAuthorizationHealth.ts",
+    "sourceLocation": {
+      "filePath": "src/features/lifecycle/domain/evaluateAuthorizationHealth.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AuthorizationHealth", "AuthorizationHealthSnapshot"],
+    "signatures": [
+      {
+        "label": "(authorization: AuthorizationHealthSnapshot, requiredScopes: readonly string[]) => AuthorizationHealth",
+        "parameters": [
+          {
+            "name": "authorization",
+            "type": "AuthorizationHealthSnapshot",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "requiredScopes",
+            "type": "readonly string[]",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "AuthorizationHealth",
         "returnDescription": null
       }
     ],
@@ -558,6 +1380,198 @@
           }
         ],
         "returnType": "TargetEligibilityDecision",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ManagedConnection",
+    "title": null,
+    "description": "Credential-free durable state for one connected external account.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["AuthorizedTargetDescriptor", "DelegatedAuthorizationProvider"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "grantedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "DelegatedAuthorizationProvider",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"reconnect-required\" | \"connected\" | \"disconnected\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targets",
+        "kind": "property",
+        "type": "readonly AuthorizedTargetDescriptor[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "reconcileRevocationAsync",
+    "title": null,
+    "description": "Reconcile one exact revocation operation through trusted persistence, provider, and credential boundaries.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/revocation/application/reconcileRevocationAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/revocation/application/reconcileRevocationAsync.ts",
+      "line": 10,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationDependencies", "RevocationOperation", "RevocationResult"],
+    "signatures": [
+      {
+        "label": "(dependencies: RevocationDependencies, operation: RevocationOperation) => Promise<RevocationResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "RevocationDependencies",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "operation",
+            "type": "RevocationOperation",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<RevocationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "refreshConnectionAsync",
+    "title": null,
+    "description": "Refresh through the trusted adapter and reject a stale credential update with revision compare-and-swap.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/refreshConnectionAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/refreshConnectionAsync.ts",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["ConnectionSnapshot", "DelegatedAuthorizationDependencies"],
+    "signatures": [
+      {
+        "label": "(dependencies: DelegatedAuthorizationDependencies, connectionId: string) => Promise<ConnectionSnapshot | { readonly status: \"reconnect-required\"; }>",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "type": "string",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "dependencies",
+            "type": "DelegatedAuthorizationDependencies",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ConnectionSnapshot | { readonly status: \"reconnect-required\"; }>",
         "returnDescription": null
       }
     ],
@@ -656,6 +1670,419 @@
       }
     ],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "retryConnectAsync",
+    "title": null,
+    "description": "Create a new reconnect attempt after a cancellation, expiry, or recoverable authorization failure.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/retryConnectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/retryConnectAsync.ts",
+      "line": 9,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "DelegatedAuthorizationChallenge",
+      "DelegatedAuthorizationDependencies",
+      "StartConnectInput"
+    ],
+    "signatures": [
+      {
+        "label": "(dependencies: DelegatedAuthorizationDependencies, input: StartConnectInput) => Promise<DelegatedAuthorizationChallenge>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "DelegatedAuthorizationDependencies",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "input",
+            "type": "StartConnectInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<DelegatedAuthorizationChallenge>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RevocationDependencies",
+    "title": null,
+    "description": "Explicit trusted dependencies required for durable revocation reconciliation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 62,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "RevocationRepositoryPort",
+      "TrustedCredentialRemovalPort",
+      "TrustedProviderRevocationPort"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "credentials",
+        "kind": "property",
+        "type": "TrustedCredentialRemovalPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "TrustedProviderRevocationPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "RevocationRepositoryPort",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RevocationOperation",
+    "title": null,
+    "description": "Immutable, exact identity for one durable delegated-authorization revocation effect.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "effectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RevocationRecord",
+    "title": null,
+    "description": "Durable trusted state for an exact revocation operation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationOperation"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "operation",
+        "kind": "property",
+        "type": "RevocationOperation",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "remoteEvidenceId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "state",
+        "kind": "property",
+        "type": "\"revoked\" | \"revocation-pending\" | \"remote-revoked\" | \"credential-removed\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "terminalReceiptId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RevocationRepositoryPort",
+    "title": null,
+    "description": "Durable record boundary for one exact revocation operation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationOperation", "RevocationRecord"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "loadAsync",
+        "kind": "property",
+        "type": "(effectId: string) => Promise<RevocationRecord | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recordIntentAsync",
+        "kind": "property",
+        "type": "(operation: RevocationOperation) => Promise<RevocationRecord>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveAsync",
+        "kind": "property",
+        "type": "(record: RevocationRecord) => Promise<RevocationRecord>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RevocationResult",
+    "title": null,
+    "description": "A safe revocation outcome; ambiguous provider work remains pending.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 30,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "startConnectAsync",
+    "title": null,
+    "description": "Persist a bound authorization attempt before asking the trusted host to begin protocol work.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/delegated-authorization/application/startConnectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/delegated-authorization/application/startConnectAsync.ts",
+      "line": 8,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "DelegatedAuthorizationChallenge",
+      "DelegatedAuthorizationDependencies",
+      "StartConnectInput"
+    ],
+    "signatures": [
+      {
+        "label": "(dependencies: DelegatedAuthorizationDependencies, input: StartConnectInput) => Promise<DelegatedAuthorizationChallenge>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "DelegatedAuthorizationDependencies",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "input",
+            "type": "StartConnectInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<DelegatedAuthorizationChallenge>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StartConnectInput",
+    "title": null,
+    "description": "Explicit user request to begin a new Connect or Reconnect attempt.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["DelegatedAuthorizationProvider"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "DelegatedAuthorizationProvider",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "purpose",
+        "kind": "property",
+        "type": "\"connect\" | \"reconnect\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "requestedScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -805,6 +2232,250 @@
         "name": "target",
         "kind": "property",
         "type": "AuthorizedTargetRef",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedCredentialRemovalPort",
+    "title": null,
+    "description": "Trusted secret boundary that can remove only the credential selected by an exact operation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 55,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationOperation"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "removeExactCredentialAsync",
+        "kind": "property",
+        "type": "(operation: RevocationOperation) => Promise<\"removed\" | \"not-found\">",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedDelegatedAuthorizationAdapter",
+    "title": null,
+    "description": "Trusted host boundary for protocol work, callback validation, refresh, and secret persistence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/delegatedAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/delegatedAuthorization.ts",
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "CompletedDelegatedAuthorization",
+      "DelegatedAuthorizationAttempt",
+      "DelegatedAuthorizationCallback",
+      "DelegatedAuthorizationChallenge",
+      "ManagedConnection"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cancelAsync",
+        "kind": "property",
+        "type": "(attempt: DelegatedAuthorizationAttempt) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "completeAsync",
+        "kind": "property",
+        "type": "(attempt: DelegatedAuthorizationAttempt, callback: DelegatedAuthorizationCallback) => Promise<CompletedDelegatedAuthorization | { readonly kind: \"cancelled\"; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "refreshAsync",
+        "kind": "property",
+        "type": "(connection: ManagedConnection) => Promise<{ readonly kind: \"refreshed\"; readonly authorizationRef: string; readonly grantedScopes: readonly string[]; readonly authorizationRevision: string; } | { readonly kind: \"reconnect-required\"; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "startAsync",
+        "kind": "property",
+        "type": "(attempt: DelegatedAuthorizationAttempt) => Promise<DelegatedAuthorizationChallenge>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedProviderRevocationPort",
+    "title": null,
+    "description": "Trusted host boundary for provider revocation and authoritative recovery evidence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationOperation", "VerifiedProviderRevocationEvidence"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "findVerifiedEvidenceAsync",
+        "kind": "property",
+        "type": "(operation: RevocationOperation) => Promise<VerifiedProviderRevocationEvidence | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revokeAsync",
+        "kind": "property",
+        "type": "(operation: RevocationOperation) => Promise<{ readonly kind: \"revoked\"; readonly evidence: VerifiedProviderRevocationEvidence; } | { readonly kind: \"ambiguous\"; }>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "VerifiedProviderRevocationEvidence",
+    "title": null,
+    "description": "Authoritative provider evidence bound to the exact durable operation it confirms.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["RevocationOperation"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "evidenceId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operation",
+        "kind": "property",
+        "type": "RevocationOperation",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "VerifiedRevocationReceipt",
+    "title": null,
+    "description": "Connection-verified terminal receipt; callers cannot use it to remove a credential.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/revocation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/revocation.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "effectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }

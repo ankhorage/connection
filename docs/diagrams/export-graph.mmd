@@ -1,6 +1,17 @@
 graph LR
   module_src_features_access_application_resolveConnectionAccessAsync_ts["src/features/access/application/resolveConnectionAccessAsync.ts"]
   module_src_features_access_domain_evaluateConnectionAccess_ts["src/features/access/domain/evaluateConnectionAccess.ts"]
+  module_src_features_delegated_authorization_application_cancelConnectAsync_ts["src/features/delegated-authorization/application/cancelConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_completeConnectAsync_ts["src/features/delegated-authorization/application/completeConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_disconnectConnectionAsync_ts["src/features/delegated-authorization/application/disconnectConnectionAsync.ts"]
+  module_src_features_delegated_authorization_application_refreshConnectionAsync_ts["src/features/delegated-authorization/application/refreshConnectionAsync.ts"]
+  module_src_features_delegated_authorization_application_retryConnectAsync_ts["src/features/delegated-authorization/application/retryConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_startConnectAsync_ts["src/features/delegated-authorization/application/startConnectAsync.ts"]
+  module_src_features_delegated_authorization_delegatedAuthorization_test_ts["src/features/delegated-authorization/delegatedAuthorization.test.ts"]
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_test_ts["src/features/lifecycle/domain/evaluateAuthorizationHealth.test.ts"]
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_ts["src/features/lifecycle/domain/evaluateAuthorizationHealth.ts"]
+  module_src_features_revocation_application_reconcileRevocationAsync_test_ts["src/features/revocation/application/reconcileRevocationAsync.test.ts"]
+  module_src_features_revocation_application_reconcileRevocationAsync_ts["src/features/revocation/application/reconcileRevocationAsync.ts"]
   module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts["src/features/targets/application/discoverAuthorizedTargetsAsync.ts"]
   module_src_features_targets_application_resolveAuthorizedTargetAsync_ts["src/features/targets/application/resolveAuthorizedTargetAsync.ts"]
   module_src_features_targets_domain_evaluateTargetEligibility_ts["src/features/targets/domain/evaluateTargetEligibility.ts"]
@@ -8,7 +19,17 @@ graph LR
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_connection_ts["src/types/connection.ts"]
+  module_src_types_delegatedAuthorization_ts["src/types/delegatedAuthorization.ts"]
+  module_src_types_lifecycle_ts["src/types/lifecycle.ts"]
+  module_src_types_revocation_ts["src/types/revocation.ts"]
   module_src_types_target_ts["src/types/target.ts"]
+  export_AuthorizationHealth["AuthorizationHealth"]
+  module_src_types_lifecycle_ts --> export_AuthorizationHealth
+  export_AuthorizationHealthSnapshot["AuthorizationHealthSnapshot"]
+  module_src_types_lifecycle_ts --> export_AuthorizationHealthSnapshot
+  export_AuthorizationHealthSnapshot -.-> export_AuthorizationProviderStatus
+  export_AuthorizationProviderStatus["AuthorizationProviderStatus"]
+  module_src_types_lifecycle_ts --> export_AuthorizationProviderStatus
   export_AuthorizedConnectionRef["AuthorizedConnectionRef"]
   module_src_types_target_ts --> export_AuthorizedConnectionRef
   export_AuthorizedTargetDescriptor["AuthorizedTargetDescriptor"]
@@ -16,6 +37,18 @@ graph LR
   export_AuthorizedTargetDescriptor -.-> export_TargetCapabilityHint
   export_AuthorizedTargetRef["AuthorizedTargetRef"]
   module_src_types_target_ts --> export_AuthorizedTargetRef
+  export_cancelConnectAsync["cancelConnectAsync"]
+  module_src_features_delegated_authorization_application_cancelConnectAsync_ts --> export_cancelConnectAsync
+  export_cancelConnectAsync -.-> export_DelegatedAuthorizationDependencies
+  export_completeConnectAsync["completeConnectAsync"]
+  module_src_features_delegated_authorization_application_completeConnectAsync_ts --> export_completeConnectAsync
+  export_completeConnectAsync -.-> export_ConnectionSnapshot
+  export_completeConnectAsync -.-> export_DelegatedAuthorizationCallback
+  export_completeConnectAsync -.-> export_DelegatedAuthorizationDependencies
+  export_CompletedDelegatedAuthorization["CompletedDelegatedAuthorization"]
+  module_src_types_delegatedAuthorization_ts --> export_CompletedDelegatedAuthorization
+  export_CompletedDelegatedAuthorization -.-> export_AuthorizedTargetDescriptor
+  export_CompletedDelegatedAuthorization -.-> export_DelegatedAuthorizationProvider
   export_ConnectionAccessDecision["ConnectionAccessDecision"]
   module_src_types_connection_ts --> export_ConnectionAccessDecision
   export_ConnectionDescriptor["ConnectionDescriptor"]
@@ -25,16 +58,49 @@ graph LR
   export_ConnectionRepositoryPort -.-> export_ConnectionDescriptor
   export_ConnectionRequirement["ConnectionRequirement"]
   module_src_types_connection_ts --> export_ConnectionRequirement
+  export_ConnectionSnapshot["ConnectionSnapshot"]
+  module_src_types_delegatedAuthorization_ts --> export_ConnectionSnapshot
+  export_ConnectionSnapshot -.-> export_ManagedConnection
   export_ConnectionTargetDiscoveryPort["ConnectionTargetDiscoveryPort"]
   module_src_types_target_ts --> export_ConnectionTargetDiscoveryPort
   export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedConnectionRef
   export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedTargetDescriptor
   export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedTargetRef
+  export_DelegatedAuthorizationAttempt["DelegatedAuthorizationAttempt"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationAttempt
+  export_DelegatedAuthorizationAttempt -.-> export_DelegatedAuthorizationProvider
+  export_DelegatedAuthorizationBinding["DelegatedAuthorizationBinding"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationBinding
+  export_DelegatedAuthorizationBinding -.-> export_DelegatedAuthorizationProvider
+  export_DelegatedAuthorizationCallback["DelegatedAuthorizationCallback"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationCallback
+  export_DelegatedAuthorizationChallenge["DelegatedAuthorizationChallenge"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationChallenge
+  export_DelegatedAuthorizationDependencies["DelegatedAuthorizationDependencies"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationDependencies
+  export_DelegatedAuthorizationDependencies -.-> export_DelegatedAuthorizationRepositoryPort
+  export_DelegatedAuthorizationDependencies -.-> export_TrustedDelegatedAuthorizationAdapter
+  export_DelegatedAuthorizationProvider["DelegatedAuthorizationProvider"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationProvider
+  export_DelegatedAuthorizationRepositoryPort["DelegatedAuthorizationRepositoryPort"]
+  module_src_types_delegatedAuthorization_ts --> export_DelegatedAuthorizationRepositoryPort
+  export_DelegatedAuthorizationRepositoryPort -.-> export_DelegatedAuthorizationAttempt
+  export_DelegatedAuthorizationRepositoryPort -.-> export_ManagedConnection
+  export_DelegatedAuthorizationRepositoryPort -.-> export_StartConnectInput
+  export_disconnectConnectionAsync["disconnectConnectionAsync"]
+  module_src_features_delegated_authorization_application_disconnectConnectionAsync_ts --> export_disconnectConnectionAsync
+  export_disconnectConnectionAsync -.-> export_RevocationDependencies
+  export_disconnectConnectionAsync -.-> export_RevocationOperation
+  export_disconnectConnectionAsync -.-> export_RevocationResult
   export_discoverAuthorizedTargetsAsync["discoverAuthorizedTargetsAsync"]
   module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --> export_discoverAuthorizedTargetsAsync
   export_discoverAuthorizedTargetsAsync -.-> export_ConnectionTargetDiscoveryPort
   export_discoverAuthorizedTargetsAsync -.-> export_TargetDiscoveryRequirement
   export_discoverAuthorizedTargetsAsync -.-> export_TargetEligibilityDecision
+  export_evaluateAuthorizationHealth["evaluateAuthorizationHealth"]
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_ts --> export_evaluateAuthorizationHealth
+  export_evaluateAuthorizationHealth -.-> export_AuthorizationHealth
+  export_evaluateAuthorizationHealth -.-> export_AuthorizationHealthSnapshot
   export_evaluateConnectionAccess["evaluateConnectionAccess"]
   module_src_features_access_domain_evaluateConnectionAccess_ts --> export_evaluateConnectionAccess
   export_evaluateConnectionAccess -.-> export_ConnectionAccessDecision
@@ -45,6 +111,19 @@ graph LR
   export_evaluateTargetEligibility -.-> export_AuthorizedTargetDescriptor
   export_evaluateTargetEligibility -.-> export_TargetEligibilityDecision
   export_evaluateTargetEligibility -.-> export_TargetEligibilityRequirement
+  export_ManagedConnection["ManagedConnection"]
+  module_src_types_delegatedAuthorization_ts --> export_ManagedConnection
+  export_ManagedConnection -.-> export_AuthorizedTargetDescriptor
+  export_ManagedConnection -.-> export_DelegatedAuthorizationProvider
+  export_reconcileRevocationAsync["reconcileRevocationAsync"]
+  module_src_features_revocation_application_reconcileRevocationAsync_ts --> export_reconcileRevocationAsync
+  export_reconcileRevocationAsync -.-> export_RevocationDependencies
+  export_reconcileRevocationAsync -.-> export_RevocationOperation
+  export_reconcileRevocationAsync -.-> export_RevocationResult
+  export_refreshConnectionAsync["refreshConnectionAsync"]
+  module_src_features_delegated_authorization_application_refreshConnectionAsync_ts --> export_refreshConnectionAsync
+  export_refreshConnectionAsync -.-> export_ConnectionSnapshot
+  export_refreshConnectionAsync -.-> export_DelegatedAuthorizationDependencies
   export_resolveAuthorizedTargetAsync["resolveAuthorizedTargetAsync"]
   module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --> export_resolveAuthorizedTargetAsync
   export_resolveAuthorizedTargetAsync -.-> export_ConnectionTargetDiscoveryPort
@@ -55,6 +134,35 @@ graph LR
   export_resolveConnectionAccessAsync -.-> export_ConnectionAccessDecision
   export_resolveConnectionAccessAsync -.-> export_ConnectionRepositoryPort
   export_resolveConnectionAccessAsync -.-> export_ConnectionRequirement
+  export_retryConnectAsync["retryConnectAsync"]
+  module_src_features_delegated_authorization_application_retryConnectAsync_ts --> export_retryConnectAsync
+  export_retryConnectAsync -.-> export_DelegatedAuthorizationChallenge
+  export_retryConnectAsync -.-> export_DelegatedAuthorizationDependencies
+  export_retryConnectAsync -.-> export_StartConnectInput
+  export_RevocationDependencies["RevocationDependencies"]
+  module_src_types_revocation_ts --> export_RevocationDependencies
+  export_RevocationDependencies -.-> export_RevocationRepositoryPort
+  export_RevocationDependencies -.-> export_TrustedCredentialRemovalPort
+  export_RevocationDependencies -.-> export_TrustedProviderRevocationPort
+  export_RevocationOperation["RevocationOperation"]
+  module_src_types_revocation_ts --> export_RevocationOperation
+  export_RevocationRecord["RevocationRecord"]
+  module_src_types_revocation_ts --> export_RevocationRecord
+  export_RevocationRecord -.-> export_RevocationOperation
+  export_RevocationRepositoryPort["RevocationRepositoryPort"]
+  module_src_types_revocation_ts --> export_RevocationRepositoryPort
+  export_RevocationRepositoryPort -.-> export_RevocationOperation
+  export_RevocationRepositoryPort -.-> export_RevocationRecord
+  export_RevocationResult["RevocationResult"]
+  module_src_types_revocation_ts --> export_RevocationResult
+  export_startConnectAsync["startConnectAsync"]
+  module_src_features_delegated_authorization_application_startConnectAsync_ts --> export_startConnectAsync
+  export_startConnectAsync -.-> export_DelegatedAuthorizationChallenge
+  export_startConnectAsync -.-> export_DelegatedAuthorizationDependencies
+  export_startConnectAsync -.-> export_StartConnectInput
+  export_StartConnectInput["StartConnectInput"]
+  module_src_types_delegatedAuthorization_ts --> export_StartConnectInput
+  export_StartConnectInput -.-> export_DelegatedAuthorizationProvider
   export_TargetCapabilityHint["TargetCapabilityHint"]
   module_src_types_target_ts --> export_TargetCapabilityHint
   export_TargetDiscoveryRequirement["TargetDiscoveryRequirement"]
@@ -65,3 +173,22 @@ graph LR
   export_TargetEligibilityRequirement["TargetEligibilityRequirement"]
   module_src_types_target_ts --> export_TargetEligibilityRequirement
   export_TargetEligibilityRequirement -.-> export_AuthorizedTargetRef
+  export_TrustedCredentialRemovalPort["TrustedCredentialRemovalPort"]
+  module_src_types_revocation_ts --> export_TrustedCredentialRemovalPort
+  export_TrustedCredentialRemovalPort -.-> export_RevocationOperation
+  export_TrustedDelegatedAuthorizationAdapter["TrustedDelegatedAuthorizationAdapter"]
+  module_src_types_delegatedAuthorization_ts --> export_TrustedDelegatedAuthorizationAdapter
+  export_TrustedDelegatedAuthorizationAdapter -.-> export_CompletedDelegatedAuthorization
+  export_TrustedDelegatedAuthorizationAdapter -.-> export_DelegatedAuthorizationAttempt
+  export_TrustedDelegatedAuthorizationAdapter -.-> export_DelegatedAuthorizationCallback
+  export_TrustedDelegatedAuthorizationAdapter -.-> export_DelegatedAuthorizationChallenge
+  export_TrustedDelegatedAuthorizationAdapter -.-> export_ManagedConnection
+  export_TrustedProviderRevocationPort["TrustedProviderRevocationPort"]
+  module_src_types_revocation_ts --> export_TrustedProviderRevocationPort
+  export_TrustedProviderRevocationPort -.-> export_RevocationOperation
+  export_TrustedProviderRevocationPort -.-> export_VerifiedProviderRevocationEvidence
+  export_VerifiedProviderRevocationEvidence["VerifiedProviderRevocationEvidence"]
+  module_src_types_revocation_ts --> export_VerifiedProviderRevocationEvidence
+  export_VerifiedProviderRevocationEvidence -.-> export_RevocationOperation
+  export_VerifiedRevocationReceipt["VerifiedRevocationReceipt"]
+  module_src_types_revocation_ts --> export_VerifiedRevocationReceipt

@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant participant_assertPendingAttempt as assertPendingAttempt
+  participant participant_assertStartBinding as assertStartBinding
+  participant participant_assertStartInput as assertStartInput
+  participant participant_createAttemptAsync as createAttemptAsync
+  participant participant_startAsync as startAsync
+  participant participant_startConnectAsync as startConnectAsync
+  participant_startConnectAsync->>participant_assertStartInput: assertStartInput()
+  participant_assertStartInput-->>participant_startConnectAsync: return
+  participant_startConnectAsync->>participant_createAttemptAsync: dependencies.repository.createAttemptAsync()
+  participant_createAttemptAsync-->>participant_startConnectAsync: return
+  participant_startConnectAsync->>participant_assertPendingAttempt: assertPendingAttempt()
+  participant_assertPendingAttempt-->>participant_startConnectAsync: return
+  participant_startConnectAsync->>participant_assertStartBinding: assertStartBinding()
+  participant_assertStartBinding-->>participant_startConnectAsync: return
+  participant_startConnectAsync->>participant_startAsync: dependencies.adapter.startAsync()
+  participant_startAsync-->>participant_startConnectAsync: return

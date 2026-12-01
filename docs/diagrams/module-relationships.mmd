@@ -1,6 +1,17 @@
 graph LR
   module_src_features_access_application_resolveConnectionAccessAsync_ts["src/features/access/application/resolveConnectionAccessAsync.ts"]
   module_src_features_access_domain_evaluateConnectionAccess_ts["src/features/access/domain/evaluateConnectionAccess.ts"]
+  module_src_features_delegated_authorization_application_cancelConnectAsync_ts["src/features/delegated-authorization/application/cancelConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_completeConnectAsync_ts["src/features/delegated-authorization/application/completeConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_disconnectConnectionAsync_ts["src/features/delegated-authorization/application/disconnectConnectionAsync.ts"]
+  module_src_features_delegated_authorization_application_refreshConnectionAsync_ts["src/features/delegated-authorization/application/refreshConnectionAsync.ts"]
+  module_src_features_delegated_authorization_application_retryConnectAsync_ts["src/features/delegated-authorization/application/retryConnectAsync.ts"]
+  module_src_features_delegated_authorization_application_startConnectAsync_ts["src/features/delegated-authorization/application/startConnectAsync.ts"]
+  module_src_features_delegated_authorization_delegatedAuthorization_test_ts["src/features/delegated-authorization/delegatedAuthorization.test.ts"]
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_test_ts["src/features/lifecycle/domain/evaluateAuthorizationHealth.test.ts"]
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_ts["src/features/lifecycle/domain/evaluateAuthorizationHealth.ts"]
+  module_src_features_revocation_application_reconcileRevocationAsync_test_ts["src/features/revocation/application/reconcileRevocationAsync.test.ts"]
+  module_src_features_revocation_application_reconcileRevocationAsync_ts["src/features/revocation/application/reconcileRevocationAsync.ts"]
   module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts["src/features/targets/application/discoverAuthorizedTargetsAsync.ts"]
   module_src_features_targets_application_resolveAuthorizedTargetAsync_ts["src/features/targets/application/resolveAuthorizedTargetAsync.ts"]
   module_src_features_targets_domain_evaluateTargetEligibility_ts["src/features/targets/domain/evaluateTargetEligibility.ts"]
@@ -8,10 +19,26 @@ graph LR
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_connection_ts["src/types/connection.ts"]
+  module_src_types_delegatedAuthorization_ts["src/types/delegatedAuthorization.ts"]
+  module_src_types_lifecycle_ts["src/types/lifecycle.ts"]
+  module_src_types_revocation_ts["src/types/revocation.ts"]
   module_src_types_target_ts["src/types/target.ts"]
   module_src_features_access_application_resolveConnectionAccessAsync_ts --> module_src_features_access_domain_evaluateConnectionAccess_ts
   module_src_features_access_application_resolveConnectionAccessAsync_ts --> module_src_types_connection_ts
   module_src_features_access_domain_evaluateConnectionAccess_ts --> module_src_types_connection_ts
+  module_src_features_delegated_authorization_application_cancelConnectAsync_ts --> module_src_types_delegatedAuthorization_ts
+  module_src_features_delegated_authorization_application_completeConnectAsync_ts --> module_src_types_delegatedAuthorization_ts
+  module_src_features_delegated_authorization_application_disconnectConnectionAsync_ts --> module_src_features_revocation_application_reconcileRevocationAsync_ts
+  module_src_features_delegated_authorization_application_disconnectConnectionAsync_ts --> module_src_types_revocation_ts
+  module_src_features_delegated_authorization_application_refreshConnectionAsync_ts --> module_src_types_delegatedAuthorization_ts
+  module_src_features_delegated_authorization_application_retryConnectAsync_ts --> module_src_features_delegated_authorization_application_startConnectAsync_ts
+  module_src_features_delegated_authorization_application_retryConnectAsync_ts --> module_src_types_delegatedAuthorization_ts
+  module_src_features_delegated_authorization_application_startConnectAsync_ts --> module_src_types_delegatedAuthorization_ts
+  module_src_features_delegated_authorization_delegatedAuthorization_test_ts --> module_src_index_ts
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_test_ts --> module_src_index_ts
+  module_src_features_lifecycle_domain_evaluateAuthorizationHealth_ts --> module_src_types_lifecycle_ts
+  module_src_features_revocation_application_reconcileRevocationAsync_test_ts --> module_src_index_ts
+  module_src_features_revocation_application_reconcileRevocationAsync_ts --> module_src_types_revocation_ts
   module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --> module_src_features_targets_domain_evaluateTargetEligibility_ts
   module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --> module_src_types_target_ts
   module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --> module_src_features_targets_domain_evaluateTargetEligibility_ts
@@ -19,4 +46,7 @@ graph LR
   module_src_features_targets_domain_evaluateTargetEligibility_ts --> module_src_types_target_ts
   module_src_features_targets_target_test_ts --> module_src_index_ts
   module_src_index_test_ts --> module_src_index_ts
+  module_src_types_delegatedAuthorization_ts --> module_src_types_target_ts
+  module_src_types_lifecycle_ts --> module_src_types_target_ts
+  module_src_types_revocation_ts --> module_src_types_target_ts
   module_src_types_target_ts --> module_src_types_connection_ts

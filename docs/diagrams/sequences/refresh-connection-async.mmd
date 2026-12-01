@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_loadConnectionAsync as loadConnectionAsync
+  participant participant_refreshAsync as refreshAsync
+  participant participant_refreshConnectionAsync as refreshConnectionAsync
+  participant participant_saveConnectionAsync as saveConnectionAsync
+  participant_refreshConnectionAsync->>participant_loadConnectionAsync: dependencies.repository.loadConnectionAsync()
+  participant_loadConnectionAsync-->>participant_refreshConnectionAsync: return
+  participant_refreshConnectionAsync->>participant_refreshAsync: dependencies.adapter.refreshAsync()
+  participant_refreshAsync-->>participant_refreshConnectionAsync: return
+  participant_refreshConnectionAsync->>participant_saveConnectionAsync: dependencies.repository.saveConnectionAsync()
+  participant_saveConnectionAsync-->>participant_refreshConnectionAsync: return

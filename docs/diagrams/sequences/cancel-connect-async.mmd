@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_cancelAsync as cancelAsync
+  participant participant_cancelAttemptAsync as cancelAttemptAsync
+  participant participant_cancelConnectAsync as cancelConnectAsync
+  participant participant_now as now
+  participant participant_transitionAttempt as transitionAttempt
+  participant_cancelConnectAsync->>participant_cancelAttemptAsync: dependencies.repository.cancelAttemptAsync()
+  participant_cancelAttemptAsync->>participant_transitionAttempt: transitionAttempt()
+  participant_transitionAttempt-->>participant_cancelAttemptAsync: return
+  participant_cancelAttemptAsync-->>participant_cancelConnectAsync: return
+  participant_cancelConnectAsync->>participant_now: dependencies.now()
+  participant_now-->>participant_cancelConnectAsync: return
+  participant_cancelConnectAsync->>participant_cancelAsync: dependencies.adapter.cancelAsync()
+  participant_cancelAsync-->>participant_cancelConnectAsync: return
