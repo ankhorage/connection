@@ -1,9 +1,21 @@
 graph LR
   module_src_features_access_application_resolveConnectionAccessAsync_ts["src/features/access/application/resolveConnectionAccessAsync.ts"]
   module_src_features_access_domain_evaluateConnectionAccess_ts["src/features/access/domain/evaluateConnectionAccess.ts"]
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts["src/features/targets/application/discoverAuthorizedTargetsAsync.ts"]
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts["src/features/targets/application/resolveAuthorizedTargetAsync.ts"]
+  module_src_features_targets_domain_evaluateTargetEligibility_ts["src/features/targets/domain/evaluateTargetEligibility.ts"]
+  module_src_features_targets_target_test_ts["src/features/targets/target.test.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_connection_ts["src/types/connection.ts"]
+  module_src_types_target_ts["src/types/target.ts"]
+  export_AuthorizedConnectionRef["AuthorizedConnectionRef"]
+  module_src_types_target_ts --> export_AuthorizedConnectionRef
+  export_AuthorizedTargetDescriptor["AuthorizedTargetDescriptor"]
+  module_src_types_target_ts --> export_AuthorizedTargetDescriptor
+  export_AuthorizedTargetDescriptor -.-> export_TargetCapabilityHint
+  export_AuthorizedTargetRef["AuthorizedTargetRef"]
+  module_src_types_target_ts --> export_AuthorizedTargetRef
   export_ConnectionAccessDecision["ConnectionAccessDecision"]
   module_src_types_connection_ts --> export_ConnectionAccessDecision
   export_ConnectionDescriptor["ConnectionDescriptor"]
@@ -13,13 +25,43 @@ graph LR
   export_ConnectionRepositoryPort -.-> export_ConnectionDescriptor
   export_ConnectionRequirement["ConnectionRequirement"]
   module_src_types_connection_ts --> export_ConnectionRequirement
+  export_ConnectionTargetDiscoveryPort["ConnectionTargetDiscoveryPort"]
+  module_src_types_target_ts --> export_ConnectionTargetDiscoveryPort
+  export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedConnectionRef
+  export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedTargetDescriptor
+  export_ConnectionTargetDiscoveryPort -.-> export_AuthorizedTargetRef
+  export_discoverAuthorizedTargetsAsync["discoverAuthorizedTargetsAsync"]
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --> export_discoverAuthorizedTargetsAsync
+  export_discoverAuthorizedTargetsAsync -.-> export_ConnectionTargetDiscoveryPort
+  export_discoverAuthorizedTargetsAsync -.-> export_TargetDiscoveryRequirement
+  export_discoverAuthorizedTargetsAsync -.-> export_TargetEligibilityDecision
   export_evaluateConnectionAccess["evaluateConnectionAccess"]
   module_src_features_access_domain_evaluateConnectionAccess_ts --> export_evaluateConnectionAccess
   export_evaluateConnectionAccess -.-> export_ConnectionAccessDecision
   export_evaluateConnectionAccess -.-> export_ConnectionDescriptor
   export_evaluateConnectionAccess -.-> export_ConnectionRequirement
+  export_evaluateTargetEligibility["evaluateTargetEligibility"]
+  module_src_features_targets_domain_evaluateTargetEligibility_ts --> export_evaluateTargetEligibility
+  export_evaluateTargetEligibility -.-> export_AuthorizedTargetDescriptor
+  export_evaluateTargetEligibility -.-> export_TargetEligibilityDecision
+  export_evaluateTargetEligibility -.-> export_TargetEligibilityRequirement
+  export_resolveAuthorizedTargetAsync["resolveAuthorizedTargetAsync"]
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --> export_resolveAuthorizedTargetAsync
+  export_resolveAuthorizedTargetAsync -.-> export_ConnectionTargetDiscoveryPort
+  export_resolveAuthorizedTargetAsync -.-> export_TargetEligibilityDecision
+  export_resolveAuthorizedTargetAsync -.-> export_TargetEligibilityRequirement
   export_resolveConnectionAccessAsync["resolveConnectionAccessAsync"]
   module_src_features_access_application_resolveConnectionAccessAsync_ts --> export_resolveConnectionAccessAsync
   export_resolveConnectionAccessAsync -.-> export_ConnectionAccessDecision
   export_resolveConnectionAccessAsync -.-> export_ConnectionRepositoryPort
   export_resolveConnectionAccessAsync -.-> export_ConnectionRequirement
+  export_TargetCapabilityHint["TargetCapabilityHint"]
+  module_src_types_target_ts --> export_TargetCapabilityHint
+  export_TargetDiscoveryRequirement["TargetDiscoveryRequirement"]
+  module_src_types_target_ts --> export_TargetDiscoveryRequirement
+  export_TargetDiscoveryRequirement -.-> export_AuthorizedConnectionRef
+  export_TargetEligibilityDecision["TargetEligibilityDecision"]
+  module_src_types_target_ts --> export_TargetEligibilityDecision
+  export_TargetEligibilityRequirement["TargetEligibilityRequirement"]
+  module_src_types_target_ts --> export_TargetEligibilityRequirement
+  export_TargetEligibilityRequirement -.-> export_AuthorizedTargetRef

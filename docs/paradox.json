@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -90,6 +90,36 @@
       "exports": ["evaluateConnectionAccess"]
     },
     {
+      "path": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "src/types/target.ts"
+      ],
+      "exports": ["discoverAuthorizedTargetsAsync"]
+    },
+    {
+      "path": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "src/types/target.ts"
+      ],
+      "exports": ["resolveAuthorizedTargetAsync"]
+    },
+    {
+      "path": "src/features/targets/domain/evaluateTargetEligibility.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/target.ts"],
+      "exports": ["evaluateTargetEligibility"]
+    },
+    {
+      "path": "src/features/targets/target.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
       "path": "src/index.test.ts",
       "isEntrypoint": false,
       "dependencies": ["src/index.ts"],
@@ -100,12 +130,23 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "AuthorizedConnectionRef",
+        "AuthorizedTargetDescriptor",
+        "AuthorizedTargetRef",
         "ConnectionAccessDecision",
         "ConnectionDescriptor",
         "ConnectionRepositoryPort",
         "ConnectionRequirement",
+        "ConnectionTargetDiscoveryPort",
+        "discoverAuthorizedTargetsAsync",
         "evaluateConnectionAccess",
-        "resolveConnectionAccessAsync"
+        "evaluateTargetEligibility",
+        "resolveAuthorizedTargetAsync",
+        "resolveConnectionAccessAsync",
+        "TargetCapabilityHint",
+        "TargetDiscoveryRequirement",
+        "TargetEligibilityDecision",
+        "TargetEligibilityRequirement"
       ]
     },
     {
@@ -118,9 +159,276 @@
         "ConnectionRepositoryPort",
         "ConnectionRequirement"
       ]
+    },
+    {
+      "path": "src/types/target.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/connection.ts"],
+      "exports": [
+        "AuthorizedConnectionRef",
+        "AuthorizedTargetDescriptor",
+        "AuthorizedTargetRef",
+        "ConnectionTargetDiscoveryPort",
+        "TargetCapabilityHint",
+        "TargetDiscoveryRequirement",
+        "TargetEligibilityDecision",
+        "TargetEligibilityRequirement"
+      ]
     }
   ],
   "exports": [
+    {
+      "name": "AuthorizedConnectionRef",
+      "title": null,
+      "description": "An opaque, credential-free connection binding owned by one tenant, project, environment, and actor.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "actorId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "connectionId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "environmentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizedTargetDescriptor",
+      "title": null,
+      "description": "Credential-free target metadata returned by a trusted host after provider discovery.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["TargetCapabilityHint"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "actorId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "capabilities",
+          "kind": "property",
+          "type": "readonly TargetCapabilityHint[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "connectionId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "connectionStatus",
+          "kind": "property",
+          "type": "\"connected\" | \"disconnected\" | \"expired\" | \"revoked\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "environmentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scopes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizedTargetRef",
+      "title": null,
+      "description": "A stable provider target selected beneath one authorized account connection.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "actorId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "connectionId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "environmentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
     {
       "name": "ConnectionAccessDecision",
       "title": null,
@@ -268,6 +576,89 @@
       "structuredRows": []
     },
     {
+      "name": "ConnectionTargetDiscoveryPort",
+      "title": null,
+      "description": "Host-owned provider discovery and current-target resolution boundary; credentials stay external.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 74,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "AuthorizedConnectionRef",
+        "AuthorizedTargetDescriptor",
+        "AuthorizedTargetRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "discoverAuthorizedTargetsAsync",
+          "kind": "property",
+          "type": "(connection: AuthorizedConnectionRef) => Promise<readonly AuthorizedTargetDescriptor[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resolveAuthorizedTargetAsync",
+          "kind": "property",
+          "type": "(target: AuthorizedTargetRef) => Promise<AuthorizedTargetDescriptor | null>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "discoverAuthorizedTargetsAsync",
+      "title": null,
+      "description": "Discover provider targets and return one fail-closed eligibility decision for each host result.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "line": 10,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "ConnectionTargetDiscoveryPort",
+        "TargetDiscoveryRequirement",
+        "TargetEligibilityDecision"
+      ],
+      "signatures": [
+        {
+          "label": "(port: ConnectionTargetDiscoveryPort, requirement: TargetDiscoveryRequirement) => Promise<readonly TargetEligibilityDecision[]>",
+          "parameters": [
+            {
+              "name": "port",
+              "type": "ConnectionTargetDiscoveryPort",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "requirement",
+              "type": "TargetDiscoveryRequirement",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<readonly TargetEligibilityDecision[]>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "evaluateConnectionAccess",
       "title": null,
       "description": "Evaluate an existing connection without fetching or exposing credentials.",
@@ -305,6 +696,94 @@
             }
           ],
           "returnType": "ConnectionAccessDecision",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "evaluateTargetEligibility",
+      "title": null,
+      "description": "Evaluate a discovered target against its exact tenant, project, environment, actor, provider, account, and operation binding.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 9,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "AuthorizedTargetDescriptor",
+        "TargetEligibilityDecision",
+        "TargetEligibilityRequirement"
+      ],
+      "signatures": [
+        {
+          "label": "(target: AuthorizedTargetDescriptor | null, requirement: TargetEligibilityRequirement) => TargetEligibilityDecision",
+          "parameters": [
+            {
+              "name": "requirement",
+              "type": "TargetEligibilityRequirement",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "target",
+              "type": "AuthorizedTargetDescriptor | null",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "TargetEligibilityDecision",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveAuthorizedTargetAsync",
+      "title": null,
+      "description": "Re-resolve a selected target through the trusted host before an external effect is attempted.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+        "line": 9,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "ConnectionTargetDiscoveryPort",
+        "TargetEligibilityDecision",
+        "TargetEligibilityRequirement"
+      ],
+      "signatures": [
+        {
+          "label": "(port: ConnectionTargetDiscoveryPort, requirement: TargetEligibilityRequirement) => Promise<TargetEligibilityDecision>",
+          "parameters": [
+            {
+              "name": "port",
+              "type": "ConnectionTargetDiscoveryPort",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "requirement",
+              "type": "TargetEligibilityRequirement",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<TargetEligibilityDecision>",
           "returnDescription": null
         }
       ],
@@ -360,6 +839,159 @@
       ],
       "members": [],
       "structuredRows": []
+    },
+    {
+      "name": "TargetCapabilityHint",
+      "title": null,
+      "description": "A provider-confirmed or unresolved capability indication for one target operation.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "operation",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"confirmed\" | \"ineligible\" | \"unverified\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TargetDiscoveryRequirement",
+      "title": null,
+      "description": "Requirements used to discover target eligibility without selecting a target in advance.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["AuthorizedConnectionRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "connection",
+          "kind": "property",
+          "type": "AuthorizedConnectionRef",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operation",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scopes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TargetEligibilityDecision",
+      "title": null,
+      "description": "A fail-closed target decision; a grant still requires host-side revalidation before effects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TargetEligibilityRequirement",
+      "title": null,
+      "description": "Required connection binding, operation, roles, and scopes for target eligibility.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/target.ts",
+      "sourceLocation": {
+        "filePath": "src/types/target.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["AuthorizedTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "operation",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scopes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "AuthorizedTargetRef",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
@@ -385,15 +1017,127 @@
         "line": 8,
         "column": 14
       }
+    },
+    {
+      "name": "discoverAuthorizedTargetsAsync",
+      "description": "Discover provider targets and return one fail-closed eligibility decision for each host result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
+      "name": "toAuthorizedTargetRef",
+      "description": "Bind each discovered identifier back to the exact connection scope requested by the caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "line": 24,
+        "column": 7
+      }
+    },
+    {
+      "name": "resolveAuthorizedTargetAsync",
+      "description": "Re-resolve a selected target through the trusted host before an external effect is attempted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+        "line": 9,
+        "column": 14
+      }
+    },
+    {
+      "name": "evaluateTargetEligibility",
+      "description": "Evaluate a discovered target against its exact tenant, project, environment, actor, provider, account, and operation binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 9,
+        "column": 14
+      }
+    },
+    {
+      "name": "hasCompleteTargetRef",
+      "description": "Reject blank identity segments so equal empty values can never produce a grant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 51,
+        "column": 7
+      }
+    },
+    {
+      "name": "getBindingFailure",
+      "description": "Return the first binding dimension that differs from the caller's requested target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 64,
+        "column": 7
+      }
+    },
+    {
+      "name": "isOperationConfirmed",
+      "description": "Require an explicit provider confirmation for the exact requested operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 80,
+        "column": 7
+      }
+    },
+    {
+      "name": "toAuthorizedTargetRef",
+      "description": "Omit mutable eligibility evidence when returning a stable selected target reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "line": 86,
+        "column": 7
+      }
     }
   ],
   "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "discoverAuthorizedTargetsAsync",
+      "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+      "symbolName": "discoverAuthorizedTargetsAsync",
+      "description": "Discover provider targets and return one fail-closed eligibility decision for each host result.",
+      "isReadme": false
+    },
     {
       "kind": "export",
       "name": "evaluateConnectionAccess",
       "sourcePath": "src/features/access/domain/evaluateConnectionAccess.ts",
       "symbolName": "evaluateConnectionAccess",
       "description": "Evaluate an existing connection without fetching or exposing credentials.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "evaluateTargetEligibility",
+      "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+      "symbolName": "evaluateTargetEligibility",
+      "description": "Evaluate a discovered target against its exact tenant, project, environment, actor, provider, account, and operation binding.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveAuthorizedTargetAsync",
+      "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+      "symbolName": "resolveAuthorizedTargetAsync",
+      "description": "Re-resolve a selected target through the trusted host before an external effect is attempted.",
       "isReadme": false
     },
     {
@@ -424,8 +1168,38 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/connection.ts",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/target.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/types/target.ts",
+        "toPath": "src/types/connection.ts",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromPath": "src/features/targets/target.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/targets/target.test.ts"
       },
       {
         "fromPath": "src/features/access/application/resolveConnectionAccessAsync.ts",
@@ -441,6 +1215,31 @@
         "fromPath": "src/features/access/domain/evaluateConnectionAccess.ts",
         "toPath": "src/types/connection.ts",
         "sourcePath": "src/features/access/domain/evaluateConnectionAccess.ts"
+      },
+      {
+        "fromPath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "toPath": "src/types/target.ts",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "toPath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+        "toPath": "src/types/target.ts",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromPath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts",
+        "toPath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromPath": "src/features/targets/domain/evaluateTargetEligibility.ts",
+        "toPath": "src/types/target.ts",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
       }
     ],
     "calls": [
@@ -475,6 +1274,42 @@
         "sourcePath": "src/index.test.ts"
       },
       {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "evaluateTargetEligibility",
+        "callExpression": "evaluateTargetEligibility",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "discoverAuthorizedTargetsAsync",
+        "callExpression": "discoverAuthorizedTargetsAsync",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/target.test.ts",
+        "toSymbol": "resolveAuthorizedTargetAsync",
+        "callExpression": "resolveAuthorizedTargetAsync",
+        "sourcePath": "src/features/targets/target.test.ts"
+      },
+      {
         "fromSymbol": "resolveConnectionAccessAsync",
         "toSymbol": "evaluateConnectionAccess",
         "callExpression": "evaluateConnectionAccess",
@@ -485,6 +1320,60 @@
         "toSymbol": "loadAsync",
         "callExpression": "repository.loadAsync",
         "sourcePath": "src/features/access/application/resolveConnectionAccessAsync.ts"
+      },
+      {
+        "fromSymbol": "discoverAuthorizedTargetsAsync",
+        "toSymbol": "discoverAuthorizedTargetsAsync",
+        "callExpression": "port.discoverAuthorizedTargetsAsync",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "toSymbol": "evaluateTargetEligibility",
+        "callExpression": "evaluateTargetEligibility",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts",
+        "toSymbol": "toAuthorizedTargetRef",
+        "callExpression": "toAuthorizedTargetRef",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveAuthorizedTargetAsync",
+        "toSymbol": "evaluateTargetEligibility",
+        "callExpression": "evaluateTargetEligibility",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveAuthorizedTargetAsync",
+        "toSymbol": "resolveAuthorizedTargetAsync",
+        "callExpression": "port.resolveAuthorizedTargetAsync",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toSymbol": "hasCompleteTargetRef",
+        "callExpression": "hasCompleteTargetRef",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toSymbol": "getBindingFailure",
+        "callExpression": "getBindingFailure",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toSymbol": "isOperationConfirmed",
+        "callExpression": "isOperationConfirmed",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toSymbol": "toAuthorizedTargetRef",
+        "callExpression": "toAuthorizedTargetRef",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
       }
     ],
     "typeReferences": [
@@ -519,9 +1408,84 @@
         "sourcePath": "src/features/access/domain/evaluateConnectionAccess.ts"
       },
       {
+        "fromSymbol": "discoverAuthorizedTargetsAsync",
+        "toType": "ConnectionTargetDiscoveryPort",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "discoverAuthorizedTargetsAsync",
+        "toType": "TargetDiscoveryRequirement",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "discoverAuthorizedTargetsAsync",
+        "toType": "TargetEligibilityDecision",
+        "sourcePath": "src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveAuthorizedTargetAsync",
+        "toType": "ConnectionTargetDiscoveryPort",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveAuthorizedTargetAsync",
+        "toType": "TargetEligibilityDecision",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveAuthorizedTargetAsync",
+        "toType": "TargetEligibilityRequirement",
+        "sourcePath": "src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toType": "AuthorizedTargetDescriptor",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toType": "TargetEligibilityDecision",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
+        "fromSymbol": "evaluateTargetEligibility",
+        "toType": "TargetEligibilityRequirement",
+        "sourcePath": "src/features/targets/domain/evaluateTargetEligibility.ts"
+      },
+      {
         "fromSymbol": "ConnectionRepositoryPort",
         "toType": "ConnectionDescriptor",
         "sourcePath": "src/types/connection.ts"
+      },
+      {
+        "fromSymbol": "AuthorizedTargetDescriptor",
+        "toType": "TargetCapabilityHint",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromSymbol": "ConnectionTargetDiscoveryPort",
+        "toType": "AuthorizedConnectionRef",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromSymbol": "ConnectionTargetDiscoveryPort",
+        "toType": "AuthorizedTargetDescriptor",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromSymbol": "ConnectionTargetDiscoveryPort",
+        "toType": "AuthorizedTargetRef",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromSymbol": "TargetDiscoveryRequirement",
+        "toType": "AuthorizedConnectionRef",
+        "sourcePath": "src/types/target.ts"
+      },
+      {
+        "fromSymbol": "TargetEligibilityRequirement",
+        "toType": "AuthorizedTargetRef",
+        "sourcePath": "src/types/target.ts"
       }
     ],
     "componentComposition": []

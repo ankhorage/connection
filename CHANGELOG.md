@@ -1,5 +1,11 @@
 # @ankhorage/connection
 
+## 0.2.0
+
+### Minor Changes
+
+- ed365c9: Add provider-neutral discovery, typed target references, and fail-closed target eligibility checks.
+
 ## 0.1.0
 
 ### Minor Changes

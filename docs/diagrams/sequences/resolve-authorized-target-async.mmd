@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant participant_evaluateTargetEligibility as evaluateTargetEligibility
+  participant participant_getBindingFailure as getBindingFailure
+  participant participant_hasCompleteTargetRef as hasCompleteTargetRef
+  participant participant_isOperationConfirmed as isOperationConfirmed
+  participant participant_resolveAuthorizedTargetAsync as resolveAuthorizedTargetAsync
+  participant participant_toAuthorizedTargetRef as toAuthorizedTargetRef
+  participant_resolveAuthorizedTargetAsync->>participant_evaluateTargetEligibility: evaluateTargetEligibility()
+  participant_evaluateTargetEligibility->>participant_hasCompleteTargetRef: hasCompleteTargetRef()
+  participant_hasCompleteTargetRef-->>participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility->>participant_getBindingFailure: getBindingFailure()
+  participant_getBindingFailure-->>participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility->>participant_isOperationConfirmed: isOperationConfirmed()
+  participant_isOperationConfirmed-->>participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility->>participant_toAuthorizedTargetRef: toAuthorizedTargetRef()
+  participant_toAuthorizedTargetRef-->>participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-->>participant_resolveAuthorizedTargetAsync: return
+  participant_resolveAuthorizedTargetAsync->>participant_resolveAuthorizedTargetAsync: port.resolveAuthorizedTargetAsync()
+  participant_resolveAuthorizedTargetAsync-->>participant_resolveAuthorizedTargetAsync: return

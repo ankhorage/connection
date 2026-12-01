@@ -219,6 +219,36 @@
                 <small>1 function</small>
               </button>
             </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+              >
+                src/features/targets/application/discoverAuthorizedTargetsAsync.ts
+                <small>2 functions</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+              >
+                src/features/targets/application/resolveAuthorizedTargetAsync.ts
+                <small>1 function</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/targets/domain/evaluateTargetEligibility.ts"
+              >
+                src/features/targets/domain/evaluateTargetEligibility.ts
+                <small>5 functions</small>
+              </button>
+            </li>
           </ul>
         </nav>
       </aside>
@@ -227,9 +257,9 @@
           <section class="panel">
             <h2>Package overview</h2>
             <div class="summary">
-              <div><strong>6</strong><span class="muted">public exports</span></div>
+              <div><strong>17</strong><span class="muted">public exports</span></div>
               <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>5</strong><span class="muted">modules</span></div>
+              <div><strong>10</strong><span class="muted">modules</span></div>
               <div><strong>1</strong><span class="muted">entrypoints</span></div>
             </div>
             <h3>Entrypoints</h3>
@@ -266,6 +296,47 @@
               <p><strong>Dependencies:</strong> <code>src/types/connection.ts</code></p>
               <p><strong>Exports:</strong> <code>evaluateConnectionAccess</code></p>
             </article>
+            <article
+              class="item"
+              data-search="src/features/targets/application/discoverAuthorizedTargetsAsync.ts src/features/targets/domain/evaluateTargetEligibility.ts src/types/target.ts discoverAuthorizedTargetsAsync"
+            >
+              <h3>src/features/targets/application/discoverAuthorizedTargetsAsync.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p>
+                <strong>Dependencies:</strong>
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts</code>,
+                <code>src/types/target.ts</code>
+              </p>
+              <p><strong>Exports:</strong> <code>discoverAuthorizedTargetsAsync</code></p>
+            </article>
+            <article
+              class="item"
+              data-search="src/features/targets/application/resolveAuthorizedTargetAsync.ts src/features/targets/domain/evaluateTargetEligibility.ts src/types/target.ts resolveAuthorizedTargetAsync"
+            >
+              <h3>src/features/targets/application/resolveAuthorizedTargetAsync.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p>
+                <strong>Dependencies:</strong>
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts</code>,
+                <code>src/types/target.ts</code>
+              </p>
+              <p><strong>Exports:</strong> <code>resolveAuthorizedTargetAsync</code></p>
+            </article>
+            <article
+              class="item"
+              data-search="src/features/targets/domain/evaluateTargetEligibility.ts src/types/target.ts evaluateTargetEligibility"
+            >
+              <h3>src/features/targets/domain/evaluateTargetEligibility.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/types/target.ts</code></p>
+              <p><strong>Exports:</strong> <code>evaluateTargetEligibility</code></p>
+            </article>
+            <article class="item" data-search="src/features/targets/target.test.ts src/index.ts">
+              <h3>src/features/targets/target.test.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+              <p><strong>Exports:</strong> <span class="empty">None</span></p>
+            </article>
             <article class="item" data-search="src/index.test.ts src/index.ts">
               <h3>src/index.test.ts</h3>
               <p class="muted">Referenced module</p>
@@ -274,16 +345,22 @@
             </article>
             <article
               class="item"
-              data-search="src/index.ts ConnectionAccessDecision ConnectionDescriptor ConnectionRepositoryPort ConnectionRequirement evaluateConnectionAccess resolveConnectionAccessAsync"
+              data-search="src/index.ts AuthorizedConnectionRef AuthorizedTargetDescriptor AuthorizedTargetRef ConnectionAccessDecision ConnectionDescriptor ConnectionRepositoryPort ConnectionRequirement ConnectionTargetDiscoveryPort discoverAuthorizedTargetsAsync evaluateConnectionAccess evaluateTargetEligibility resolveAuthorizedTargetAsync resolveConnectionAccessAsync TargetCapabilityHint TargetDiscoveryRequirement TargetEligibilityDecision TargetEligibilityRequirement"
             >
               <h3>src/index.ts</h3>
               <p class="muted">Configured entrypoint</p>
               <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
               <p>
-                <strong>Exports:</strong> <code>ConnectionAccessDecision</code>,
-                <code>ConnectionDescriptor</code>, <code>ConnectionRepositoryPort</code>,
-                <code>ConnectionRequirement</code>, <code>evaluateConnectionAccess</code>,
-                <code>resolveConnectionAccessAsync</code>
+                <strong>Exports:</strong> <code>AuthorizedConnectionRef</code>,
+                <code>AuthorizedTargetDescriptor</code>, <code>AuthorizedTargetRef</code>,
+                <code>ConnectionAccessDecision</code>, <code>ConnectionDescriptor</code>,
+                <code>ConnectionRepositoryPort</code>, <code>ConnectionRequirement</code>,
+                <code>ConnectionTargetDiscoveryPort</code>,
+                <code>discoverAuthorizedTargetsAsync</code>, <code>evaluateConnectionAccess</code>,
+                <code>evaluateTargetEligibility</code>, <code>resolveAuthorizedTargetAsync</code>,
+                <code>resolveConnectionAccessAsync</code>, <code>TargetCapabilityHint</code>,
+                <code>TargetDiscoveryRequirement</code>, <code>TargetEligibilityDecision</code>,
+                <code>TargetEligibilityRequirement</code>
               </p>
             </article>
             <article
@@ -297,6 +374,21 @@
                 <strong>Exports:</strong> <code>ConnectionAccessDecision</code>,
                 <code>ConnectionDescriptor</code>, <code>ConnectionRepositoryPort</code>,
                 <code>ConnectionRequirement</code>
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="src/types/target.ts src/types/connection.ts AuthorizedConnectionRef AuthorizedTargetDescriptor AuthorizedTargetRef ConnectionTargetDiscoveryPort TargetCapabilityHint TargetDiscoveryRequirement TargetEligibilityDecision TargetEligibilityRequirement"
+            >
+              <h3>src/types/target.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/types/connection.ts</code></p>
+              <p>
+                <strong>Exports:</strong> <code>AuthorizedConnectionRef</code>,
+                <code>AuthorizedTargetDescriptor</code>, <code>AuthorizedTargetRef</code>,
+                <code>ConnectionTargetDiscoveryPort</code>, <code>TargetCapabilityHint</code>,
+                <code>TargetDiscoveryRequirement</code>, <code>TargetEligibilityDecision</code>,
+                <code>TargetEligibilityRequirement</code>
               </p>
             </article>
           </section>
@@ -421,6 +513,189 @@
                     </tbody>
                   </table>
                   <p><strong>Returns:</strong> <code>ConnectionAccessDecision</code></p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/targets/application/discoverAuthorizedTargetsAsync.ts</h3>
+              <article
+                class="item"
+                id="symbol-discoverauthorizedtargetsasync"
+                data-search="discoverAuthorizedTargetsAsync  value src/features/targets/application/discoverAuthorizedTargetsAsync.ts Discover provider targets and return one fail-closed eligibility decision for each host result. ConnectionTargetDiscoveryPort TargetDiscoveryRequirement TargetEligibilityDecision (port: ConnectionTargetDiscoveryPort, requirement: TargetDiscoveryRequirement) =&gt; Promise&lt;readonly TargetEligibilityDecision[]&gt;"
+              >
+                <h4>discoverAuthorizedTargetsAsync</h4>
+
+                <p class="muted">
+                  value •
+                  <code
+                    >src/features/targets/application/discoverAuthorizedTargetsAsync.ts:10:14</code
+                  >
+                </p>
+                <p>
+                  Discover provider targets and return one fail-closed eligibility decision for each
+                  host result.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">ConnectionTargetDiscoveryPort</li>
+                    <li class="chip">TargetDiscoveryRequirement</li>
+                    <li class="chip">TargetEligibilityDecision</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(port: ConnectionTargetDiscoveryPort, requirement: TargetDiscoveryRequirement) =&gt; Promise&lt;readonly TargetEligibilityDecision[]&gt;</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>port</code></td>
+                        <td><code>ConnectionTargetDiscoveryPort</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>requirement</code></td>
+                        <td><code>TargetDiscoveryRequirement</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>Returns:</strong>
+                    <code>Promise&lt;readonly TargetEligibilityDecision[]&gt;</code>
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/targets/application/resolveAuthorizedTargetAsync.ts</h3>
+              <article
+                class="item"
+                id="symbol-resolveauthorizedtargetasync"
+                data-search="resolveAuthorizedTargetAsync  value src/features/targets/application/resolveAuthorizedTargetAsync.ts Re-resolve a selected target through the trusted host before an external effect is attempted. ConnectionTargetDiscoveryPort TargetEligibilityDecision TargetEligibilityRequirement (port: ConnectionTargetDiscoveryPort, requirement: TargetEligibilityRequirement) =&gt; Promise&lt;TargetEligibilityDecision&gt;"
+              >
+                <h4>resolveAuthorizedTargetAsync</h4>
+
+                <p class="muted">
+                  value •
+                  <code>src/features/targets/application/resolveAuthorizedTargetAsync.ts:9:14</code>
+                </p>
+                <p>
+                  Re-resolve a selected target through the trusted host before an external effect is
+                  attempted.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">ConnectionTargetDiscoveryPort</li>
+                    <li class="chip">TargetEligibilityDecision</li>
+                    <li class="chip">TargetEligibilityRequirement</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(port: ConnectionTargetDiscoveryPort, requirement: TargetEligibilityRequirement) =&gt; Promise&lt;TargetEligibilityDecision&gt;</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>port</code></td>
+                        <td><code>ConnectionTargetDiscoveryPort</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>requirement</code></td>
+                        <td><code>TargetEligibilityRequirement</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>Returns:</strong> <code>Promise&lt;TargetEligibilityDecision&gt;</code>
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/targets/domain/evaluateTargetEligibility.ts</h3>
+              <article
+                class="item"
+                id="symbol-evaluatetargeteligibility"
+                data-search="evaluateTargetEligibility  value src/features/targets/domain/evaluateTargetEligibility.ts Evaluate a discovered target against its exact tenant, project, environment, actor, provider, account, and operation binding. AuthorizedTargetDescriptor TargetEligibilityDecision TargetEligibilityRequirement (target: AuthorizedTargetDescriptor | null, requirement: TargetEligibilityRequirement) =&gt; TargetEligibilityDecision"
+              >
+                <h4>evaluateTargetEligibility</h4>
+
+                <p class="muted">
+                  value • <code>src/features/targets/domain/evaluateTargetEligibility.ts:9:14</code>
+                </p>
+                <p>
+                  Evaluate a discovered target against its exact tenant, project, environment,
+                  actor, provider, account, and operation binding.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">AuthorizedTargetDescriptor</li>
+                    <li class="chip">TargetEligibilityDecision</li>
+                    <li class="chip">TargetEligibilityRequirement</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(target: AuthorizedTargetDescriptor | null, requirement: TargetEligibilityRequirement) =&gt; TargetEligibilityDecision</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>requirement</code></td>
+                        <td><code>TargetEligibilityRequirement</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>target</code></td>
+                        <td><code>AuthorizedTargetDescriptor | null</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p><strong>Returns:</strong> <code>TargetEligibilityDecision</code></p>
                 </div>
               </article>
             </section>
@@ -607,6 +882,545 @@
                 </table>
               </article>
             </section>
+            <section>
+              <h3>src/types/target.ts</h3>
+              <article
+                class="item"
+                id="symbol-authorizedconnectionref"
+                data-search="AuthorizedConnectionRef  type src/types/target.ts An opaque, credential-free connection binding owned by one tenant, project, environment, and actor."
+              >
+                <h4>AuthorizedConnectionRef</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:4:1</code></p>
+                <p>
+                  An opaque, credential-free connection binding owned by one tenant, project,
+                  environment, and actor.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>actorId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>connectionId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>environmentId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>projectId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-authorizedtargetdescriptor"
+                data-search="AuthorizedTargetDescriptor  type src/types/target.ts Credential-free target metadata returned by a trusted host after provider discovery. TargetCapabilityHint"
+              >
+                <h4>AuthorizedTargetDescriptor</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:26:1</code></p>
+                <p>
+                  Credential-free target metadata returned by a trusted host after provider
+                  discovery.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">TargetCapabilityHint</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>actorId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>capabilities</code></td>
+                      <td>property</td>
+                      <td><code>readonly TargetCapabilityHint[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>connectionId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>connectionStatus</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >&quot;connected&quot; | &quot;disconnected&quot; | &quot;expired&quot; |
+                          &quot;revoked&quot;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>environmentId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>projectId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>roles</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>scopes</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>targetId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-authorizedtargetref"
+                data-search="AuthorizedTargetRef  type src/types/target.ts A stable provider target selected beneath one authorized account connection."
+              >
+                <h4>AuthorizedTargetRef</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:15:1</code></p>
+                <p>A stable provider target selected beneath one authorized account connection.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>actorId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>connectionId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>environmentId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>projectId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>targetId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-connectiontargetdiscoveryport"
+                data-search="ConnectionTargetDiscoveryPort  type src/types/target.ts Host-owned provider discovery and current-target resolution boundary; credentials stay external. AuthorizedConnectionRef AuthorizedTargetDescriptor AuthorizedTargetRef"
+              >
+                <h4>ConnectionTargetDiscoveryPort</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:74:1</code></p>
+                <p>
+                  Host-owned provider discovery and current-target resolution boundary; credentials
+                  stay external.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">AuthorizedConnectionRef</li>
+                    <li class="chip">AuthorizedTargetDescriptor</li>
+                    <li class="chip">AuthorizedTargetRef</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>discoverAuthorizedTargetsAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(connection: AuthorizedConnectionRef) =&gt; Promise&lt;readonly
+                          AuthorizedTargetDescriptor[]&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>resolveAuthorizedTargetAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(target: AuthorizedTargetRef) =&gt; Promise&lt;AuthorizedTargetDescriptor
+                          | null&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-targetcapabilityhint"
+                data-search="TargetCapabilityHint  type src/types/target.ts A provider-confirmed or unresolved capability indication for one target operation."
+              >
+                <h4>TargetCapabilityHint</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:20:1</code></p>
+                <p>
+                  A provider-confirmed or unresolved capability indication for one target operation.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>operation</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>status</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >&quot;confirmed&quot; | &quot;ineligible&quot; |
+                          &quot;unverified&quot;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-targetdiscoveryrequirement"
+                data-search="TargetDiscoveryRequirement  type src/types/target.ts Requirements used to discover target eligibility without selecting a target in advance. AuthorizedConnectionRef"
+              >
+                <h4>TargetDiscoveryRequirement</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:42:1</code></p>
+                <p>
+                  Requirements used to discover target eligibility without selecting a target in
+                  advance.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">AuthorizedConnectionRef</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>connection</code></td>
+                      <td>property</td>
+                      <td><code>AuthorizedConnectionRef</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>operation</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>roles</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>scopes</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-targeteligibilitydecision"
+                data-search="TargetEligibilityDecision  unknown src/types/target.ts A fail-closed target decision; a grant still requires host-side revalidation before effects."
+              >
+                <h4>TargetEligibilityDecision</h4>
+
+                <p class="muted">unknown • <code>src/types/target.ts:50:1</code></p>
+                <p>
+                  A fail-closed target decision; a grant still requires host-side revalidation
+                  before effects.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-targeteligibilityrequirement"
+                data-search="TargetEligibilityRequirement  type src/types/target.ts Required connection binding, operation, roles, and scopes for target eligibility. AuthorizedTargetRef"
+              >
+                <h4>TargetEligibilityRequirement</h4>
+
+                <p class="muted">type • <code>src/types/target.ts:34:1</code></p>
+                <p>
+                  Required connection binding, operation, roles, and scopes for target eligibility.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">AuthorizedTargetRef</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>operation</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>roles</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>scopes</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>target</code></td>
+                      <td>property</td>
+                      <td><code>AuthorizedTargetRef</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+            </section>
           </section>
           <section class="panel">
             <h2>Component registry</h2>
@@ -636,12 +1450,37 @@
                 module_src_features_access_domain_evaluateConnectionAccess_ts
                 module_src_features_access_domain_evaluateConnectionAccess_ts --&gt;
                 module_src_types_connection_ts
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+                package__ankhorage_connection -.-&gt;
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt;
+                module_src_features_targets_domain_evaluateTargetEligibility_ts
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt;
+                module_src_types_target_ts
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+                package__ankhorage_connection -.-&gt;
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt;
+                module_src_features_targets_domain_evaluateTargetEligibility_ts
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt;
+                module_src_types_target_ts
+                module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+                package__ankhorage_connection -.-&gt;
+                module_src_features_targets_domain_evaluateTargetEligibility_ts
+                module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt;
+                module_src_types_target_ts
+                module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
+                package__ankhorage_connection -.-&gt; module_src_features_targets_target_test_ts
+                module_src_features_targets_target_test_ts --&gt; module_src_index_ts
                 module_src_index_test_ts[&quot;src/index.test.ts&quot;]
                 package__ankhorage_connection -.-&gt; module_src_index_test_ts
                 module_src_index_test_ts --&gt; module_src_index_ts
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
                 package__ankhorage_connection -.-&gt; module_src_types_connection_ts
+                module_src_types_target_ts[&quot;src/types/target.ts&quot;]
+                package__ankhorage_connection -.-&gt; module_src_types_target_ts
+                module_src_types_target_ts --&gt; module_src_types_connection_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
@@ -657,12 +1496,29 @@ graph TD
   module_src_features_access_domain_evaluateConnectionAccess_ts[&quot;src/features/access/domain/evaluateConnectionAccess.ts&quot;]
   package__ankhorage_connection -.-&gt; module_src_features_access_domain_evaluateConnectionAccess_ts
   module_src_features_access_domain_evaluateConnectionAccess_ts --&gt; module_src_types_connection_ts
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+  package__ankhorage_connection -.-&gt; module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt; module_src_features_targets_domain_evaluateTargetEligibility_ts
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+  package__ankhorage_connection -.-&gt; module_src_features_targets_application_resolveAuthorizedTargetAsync_ts
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt; module_src_features_targets_domain_evaluateTargetEligibility_ts
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+  package__ankhorage_connection -.-&gt; module_src_features_targets_domain_evaluateTargetEligibility_ts
+  module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
+  package__ankhorage_connection -.-&gt; module_src_features_targets_target_test_ts
+  module_src_features_targets_target_test_ts --&gt; module_src_index_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   package__ankhorage_connection -.-&gt; module_src_index_test_ts
   module_src_index_test_ts --&gt; module_src_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
   package__ankhorage_connection -.-&gt; module_src_types_connection_ts
+  module_src_types_target_ts[&quot;src/types/target.ts&quot;]
+  package__ankhorage_connection -.-&gt; module_src_types_target_ts
+  module_src_types_target_ts --&gt; module_src_types_connection_ts
 </pre>
               </details>
             </article>
@@ -676,15 +1532,32 @@ graph TD
                 graph LR
                 module_src_features_access_application_resolveConnectionAccessAsync_ts[&quot;src/features/access/application/resolveConnectionAccessAsync.ts&quot;]
                 module_src_features_access_domain_evaluateConnectionAccess_ts[&quot;src/features/access/domain/evaluateConnectionAccess.ts&quot;]
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+                module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+                module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
                 module_src_index_test_ts[&quot;src/index.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
+                module_src_types_target_ts[&quot;src/types/target.ts&quot;]
                 module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt;
                 module_src_features_access_domain_evaluateConnectionAccess_ts
                 module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt;
                 module_src_types_connection_ts
                 module_src_features_access_domain_evaluateConnectionAccess_ts --&gt;
-                module_src_types_connection_ts module_src_index_test_ts --&gt; module_src_index_ts
+                module_src_types_connection_ts
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt;
+                module_src_features_targets_domain_evaluateTargetEligibility_ts
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt;
+                module_src_types_target_ts
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt;
+                module_src_features_targets_domain_evaluateTargetEligibility_ts
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt;
+                module_src_types_target_ts
+                module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt;
+                module_src_types_target_ts module_src_features_targets_target_test_ts --&gt;
+                module_src_index_ts module_src_index_test_ts --&gt; module_src_index_ts
+                module_src_types_target_ts --&gt; module_src_types_connection_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
@@ -692,13 +1565,25 @@ graph TD
 graph LR
   module_src_features_access_application_resolveConnectionAccessAsync_ts[&quot;src/features/access/application/resolveConnectionAccessAsync.ts&quot;]
   module_src_features_access_domain_evaluateConnectionAccess_ts[&quot;src/features/access/domain/evaluateConnectionAccess.ts&quot;]
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+  module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+  module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
+  module_src_types_target_ts[&quot;src/types/target.ts&quot;]
   module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt; module_src_features_access_domain_evaluateConnectionAccess_ts
   module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt; module_src_types_connection_ts
   module_src_features_access_domain_evaluateConnectionAccess_ts --&gt; module_src_types_connection_ts
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt; module_src_features_targets_domain_evaluateTargetEligibility_ts
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt; module_src_features_targets_domain_evaluateTargetEligibility_ts
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt; module_src_types_target_ts
+  module_src_features_targets_target_test_ts --&gt; module_src_index_ts
   module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_types_target_ts --&gt; module_src_types_connection_ts
 </pre>
               </details>
             </article>
@@ -709,9 +1594,21 @@ graph LR
                 graph LR
                 module_src_features_access_application_resolveConnectionAccessAsync_ts[&quot;src/features/access/application/resolveConnectionAccessAsync.ts&quot;]
                 module_src_features_access_domain_evaluateConnectionAccess_ts[&quot;src/features/access/domain/evaluateConnectionAccess.ts&quot;]
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+                module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+                module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
                 module_src_index_test_ts[&quot;src/index.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
+                module_src_types_target_ts[&quot;src/types/target.ts&quot;]
+                export_AuthorizedConnectionRef[&quot;AuthorizedConnectionRef&quot;]
+                module_src_types_target_ts --&gt; export_AuthorizedConnectionRef
+                export_AuthorizedTargetDescriptor[&quot;AuthorizedTargetDescriptor&quot;]
+                module_src_types_target_ts --&gt; export_AuthorizedTargetDescriptor
+                export_AuthorizedTargetDescriptor -.-&gt; export_TargetCapabilityHint
+                export_AuthorizedTargetRef[&quot;AuthorizedTargetRef&quot;]
+                module_src_types_target_ts --&gt; export_AuthorizedTargetRef
                 export_ConnectionAccessDecision[&quot;ConnectionAccessDecision&quot;]
                 module_src_types_connection_ts --&gt; export_ConnectionAccessDecision
                 export_ConnectionDescriptor[&quot;ConnectionDescriptor&quot;]
@@ -721,18 +1618,51 @@ graph LR
                 export_ConnectionRepositoryPort -.-&gt; export_ConnectionDescriptor
                 export_ConnectionRequirement[&quot;ConnectionRequirement&quot;]
                 module_src_types_connection_ts --&gt; export_ConnectionRequirement
+                export_ConnectionTargetDiscoveryPort[&quot;ConnectionTargetDiscoveryPort&quot;]
+                module_src_types_target_ts --&gt; export_ConnectionTargetDiscoveryPort
+                export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedConnectionRef
+                export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedTargetDescriptor
+                export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedTargetRef
+                export_discoverAuthorizedTargetsAsync[&quot;discoverAuthorizedTargetsAsync&quot;]
+                module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt;
+                export_discoverAuthorizedTargetsAsync export_discoverAuthorizedTargetsAsync -.-&gt;
+                export_ConnectionTargetDiscoveryPort export_discoverAuthorizedTargetsAsync -.-&gt;
+                export_TargetDiscoveryRequirement export_discoverAuthorizedTargetsAsync -.-&gt;
+                export_TargetEligibilityDecision
                 export_evaluateConnectionAccess[&quot;evaluateConnectionAccess&quot;]
                 module_src_features_access_domain_evaluateConnectionAccess_ts --&gt;
                 export_evaluateConnectionAccess export_evaluateConnectionAccess -.-&gt;
                 export_ConnectionAccessDecision export_evaluateConnectionAccess -.-&gt;
                 export_ConnectionDescriptor export_evaluateConnectionAccess -.-&gt;
                 export_ConnectionRequirement
+                export_evaluateTargetEligibility[&quot;evaluateTargetEligibility&quot;]
+                module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt;
+                export_evaluateTargetEligibility export_evaluateTargetEligibility -.-&gt;
+                export_AuthorizedTargetDescriptor export_evaluateTargetEligibility -.-&gt;
+                export_TargetEligibilityDecision export_evaluateTargetEligibility -.-&gt;
+                export_TargetEligibilityRequirement
+                export_resolveAuthorizedTargetAsync[&quot;resolveAuthorizedTargetAsync&quot;]
+                module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt;
+                export_resolveAuthorizedTargetAsync export_resolveAuthorizedTargetAsync -.-&gt;
+                export_ConnectionTargetDiscoveryPort export_resolveAuthorizedTargetAsync -.-&gt;
+                export_TargetEligibilityDecision export_resolveAuthorizedTargetAsync -.-&gt;
+                export_TargetEligibilityRequirement
                 export_resolveConnectionAccessAsync[&quot;resolveConnectionAccessAsync&quot;]
                 module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt;
                 export_resolveConnectionAccessAsync export_resolveConnectionAccessAsync -.-&gt;
                 export_ConnectionAccessDecision export_resolveConnectionAccessAsync -.-&gt;
                 export_ConnectionRepositoryPort export_resolveConnectionAccessAsync -.-&gt;
                 export_ConnectionRequirement
+                export_TargetCapabilityHint[&quot;TargetCapabilityHint&quot;]
+                module_src_types_target_ts --&gt; export_TargetCapabilityHint
+                export_TargetDiscoveryRequirement[&quot;TargetDiscoveryRequirement&quot;]
+                module_src_types_target_ts --&gt; export_TargetDiscoveryRequirement
+                export_TargetDiscoveryRequirement -.-&gt; export_AuthorizedConnectionRef
+                export_TargetEligibilityDecision[&quot;TargetEligibilityDecision&quot;]
+                module_src_types_target_ts --&gt; export_TargetEligibilityDecision
+                export_TargetEligibilityRequirement[&quot;TargetEligibilityRequirement&quot;]
+                module_src_types_target_ts --&gt; export_TargetEligibilityRequirement
+                export_TargetEligibilityRequirement -.-&gt; export_AuthorizedTargetRef
               </div>
               <details>
                 <summary>View Mermaid source</summary>
@@ -740,9 +1670,21 @@ graph LR
 graph LR
   module_src_features_access_application_resolveConnectionAccessAsync_ts[&quot;src/features/access/application/resolveConnectionAccessAsync.ts&quot;]
   module_src_features_access_domain_evaluateConnectionAccess_ts[&quot;src/features/access/domain/evaluateConnectionAccess.ts&quot;]
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts[&quot;src/features/targets/application/discoverAuthorizedTargetsAsync.ts&quot;]
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts[&quot;src/features/targets/application/resolveAuthorizedTargetAsync.ts&quot;]
+  module_src_features_targets_domain_evaluateTargetEligibility_ts[&quot;src/features/targets/domain/evaluateTargetEligibility.ts&quot;]
+  module_src_features_targets_target_test_ts[&quot;src/features/targets/target.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_connection_ts[&quot;src/types/connection.ts&quot;]
+  module_src_types_target_ts[&quot;src/types/target.ts&quot;]
+  export_AuthorizedConnectionRef[&quot;AuthorizedConnectionRef&quot;]
+  module_src_types_target_ts --&gt; export_AuthorizedConnectionRef
+  export_AuthorizedTargetDescriptor[&quot;AuthorizedTargetDescriptor&quot;]
+  module_src_types_target_ts --&gt; export_AuthorizedTargetDescriptor
+  export_AuthorizedTargetDescriptor -.-&gt; export_TargetCapabilityHint
+  export_AuthorizedTargetRef[&quot;AuthorizedTargetRef&quot;]
+  module_src_types_target_ts --&gt; export_AuthorizedTargetRef
   export_ConnectionAccessDecision[&quot;ConnectionAccessDecision&quot;]
   module_src_types_connection_ts --&gt; export_ConnectionAccessDecision
   export_ConnectionDescriptor[&quot;ConnectionDescriptor&quot;]
@@ -752,16 +1694,184 @@ graph LR
   export_ConnectionRepositoryPort -.-&gt; export_ConnectionDescriptor
   export_ConnectionRequirement[&quot;ConnectionRequirement&quot;]
   module_src_types_connection_ts --&gt; export_ConnectionRequirement
+  export_ConnectionTargetDiscoveryPort[&quot;ConnectionTargetDiscoveryPort&quot;]
+  module_src_types_target_ts --&gt; export_ConnectionTargetDiscoveryPort
+  export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedConnectionRef
+  export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedTargetDescriptor
+  export_ConnectionTargetDiscoveryPort -.-&gt; export_AuthorizedTargetRef
+  export_discoverAuthorizedTargetsAsync[&quot;discoverAuthorizedTargetsAsync&quot;]
+  module_src_features_targets_application_discoverAuthorizedTargetsAsync_ts --&gt; export_discoverAuthorizedTargetsAsync
+  export_discoverAuthorizedTargetsAsync -.-&gt; export_ConnectionTargetDiscoveryPort
+  export_discoverAuthorizedTargetsAsync -.-&gt; export_TargetDiscoveryRequirement
+  export_discoverAuthorizedTargetsAsync -.-&gt; export_TargetEligibilityDecision
   export_evaluateConnectionAccess[&quot;evaluateConnectionAccess&quot;]
   module_src_features_access_domain_evaluateConnectionAccess_ts --&gt; export_evaluateConnectionAccess
   export_evaluateConnectionAccess -.-&gt; export_ConnectionAccessDecision
   export_evaluateConnectionAccess -.-&gt; export_ConnectionDescriptor
   export_evaluateConnectionAccess -.-&gt; export_ConnectionRequirement
+  export_evaluateTargetEligibility[&quot;evaluateTargetEligibility&quot;]
+  module_src_features_targets_domain_evaluateTargetEligibility_ts --&gt; export_evaluateTargetEligibility
+  export_evaluateTargetEligibility -.-&gt; export_AuthorizedTargetDescriptor
+  export_evaluateTargetEligibility -.-&gt; export_TargetEligibilityDecision
+  export_evaluateTargetEligibility -.-&gt; export_TargetEligibilityRequirement
+  export_resolveAuthorizedTargetAsync[&quot;resolveAuthorizedTargetAsync&quot;]
+  module_src_features_targets_application_resolveAuthorizedTargetAsync_ts --&gt; export_resolveAuthorizedTargetAsync
+  export_resolveAuthorizedTargetAsync -.-&gt; export_ConnectionTargetDiscoveryPort
+  export_resolveAuthorizedTargetAsync -.-&gt; export_TargetEligibilityDecision
+  export_resolveAuthorizedTargetAsync -.-&gt; export_TargetEligibilityRequirement
   export_resolveConnectionAccessAsync[&quot;resolveConnectionAccessAsync&quot;]
   module_src_features_access_application_resolveConnectionAccessAsync_ts --&gt; export_resolveConnectionAccessAsync
   export_resolveConnectionAccessAsync -.-&gt; export_ConnectionAccessDecision
   export_resolveConnectionAccessAsync -.-&gt; export_ConnectionRepositoryPort
   export_resolveConnectionAccessAsync -.-&gt; export_ConnectionRequirement
+  export_TargetCapabilityHint[&quot;TargetCapabilityHint&quot;]
+  module_src_types_target_ts --&gt; export_TargetCapabilityHint
+  export_TargetDiscoveryRequirement[&quot;TargetDiscoveryRequirement&quot;]
+  module_src_types_target_ts --&gt; export_TargetDiscoveryRequirement
+  export_TargetDiscoveryRequirement -.-&gt; export_AuthorizedConnectionRef
+  export_TargetEligibilityDecision[&quot;TargetEligibilityDecision&quot;]
+  module_src_types_target_ts --&gt; export_TargetEligibilityDecision
+  export_TargetEligibilityRequirement[&quot;TargetEligibilityRequirement&quot;]
+  module_src_types_target_ts --&gt; export_TargetEligibilityRequirement
+  export_TargetEligibilityRequirement -.-&gt; export_AuthorizedTargetRef
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="discoverAuthorizedTargetsAsync sequence diagrams/sequences/discover-authorized-targets-async.mmd"
+            >
+              <h3>discoverAuthorizedTargetsAsync sequence</h3>
+              <p class="muted">
+                <code>diagrams/sequences/discover-authorized-targets-async.mmd</code>
+              </p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_discoverAuthorizedTargetsAsync as
+                discoverAuthorizedTargetsAsync
+                participant_discoverAuthorizedTargetsAsync-&gt;&gt;participant_discoverAuthorizedTargetsAsync:
+                port.discoverAuthorizedTargetsAsync()
+                participant_discoverAuthorizedTargetsAsync--&gt;&gt;participant_discoverAuthorizedTargetsAsync:
+                return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_discoverAuthorizedTargetsAsync as discoverAuthorizedTargetsAsync
+  participant_discoverAuthorizedTargetsAsync-&gt;&gt;participant_discoverAuthorizedTargetsAsync: port.discoverAuthorizedTargetsAsync()
+  participant_discoverAuthorizedTargetsAsync--&gt;&gt;participant_discoverAuthorizedTargetsAsync: return
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="evaluateTargetEligibility sequence diagrams/sequences/evaluate-target-eligibility.mmd"
+            >
+              <h3>evaluateTargetEligibility sequence</h3>
+              <p class="muted"><code>diagrams/sequences/evaluate-target-eligibility.mmd</code></p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_evaluateTargetEligibility as
+                evaluateTargetEligibility participant participant_getBindingFailure as
+                getBindingFailure participant participant_hasCompleteTargetRef as
+                hasCompleteTargetRef participant participant_isOperationConfirmed as
+                isOperationConfirmed participant participant_toAuthorizedTargetRef as
+                toAuthorizedTargetRef
+                participant_evaluateTargetEligibility-&gt;&gt;participant_hasCompleteTargetRef:
+                hasCompleteTargetRef()
+                participant_hasCompleteTargetRef--&gt;&gt;participant_evaluateTargetEligibility:
+                return participant_evaluateTargetEligibility-&gt;&gt;participant_getBindingFailure:
+                getBindingFailure()
+                participant_getBindingFailure--&gt;&gt;participant_evaluateTargetEligibility: return
+                participant_evaluateTargetEligibility-&gt;&gt;participant_isOperationConfirmed:
+                isOperationConfirmed()
+                participant_isOperationConfirmed--&gt;&gt;participant_evaluateTargetEligibility:
+                return
+                participant_evaluateTargetEligibility-&gt;&gt;participant_toAuthorizedTargetRef:
+                toAuthorizedTargetRef()
+                participant_toAuthorizedTargetRef--&gt;&gt;participant_evaluateTargetEligibility:
+                return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_evaluateTargetEligibility as evaluateTargetEligibility
+  participant participant_getBindingFailure as getBindingFailure
+  participant participant_hasCompleteTargetRef as hasCompleteTargetRef
+  participant participant_isOperationConfirmed as isOperationConfirmed
+  participant participant_toAuthorizedTargetRef as toAuthorizedTargetRef
+  participant_evaluateTargetEligibility-&gt;&gt;participant_hasCompleteTargetRef: hasCompleteTargetRef()
+  participant_hasCompleteTargetRef--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_getBindingFailure: getBindingFailure()
+  participant_getBindingFailure--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_isOperationConfirmed: isOperationConfirmed()
+  participant_isOperationConfirmed--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_toAuthorizedTargetRef: toAuthorizedTargetRef()
+  participant_toAuthorizedTargetRef--&gt;&gt;participant_evaluateTargetEligibility: return
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="resolveAuthorizedTargetAsync sequence diagrams/sequences/resolve-authorized-target-async.mmd"
+            >
+              <h3>resolveAuthorizedTargetAsync sequence</h3>
+              <p class="muted">
+                <code>diagrams/sequences/resolve-authorized-target-async.mmd</code>
+              </p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_evaluateTargetEligibility as
+                evaluateTargetEligibility participant participant_getBindingFailure as
+                getBindingFailure participant participant_hasCompleteTargetRef as
+                hasCompleteTargetRef participant participant_isOperationConfirmed as
+                isOperationConfirmed participant participant_resolveAuthorizedTargetAsync as
+                resolveAuthorizedTargetAsync participant participant_toAuthorizedTargetRef as
+                toAuthorizedTargetRef
+                participant_resolveAuthorizedTargetAsync-&gt;&gt;participant_evaluateTargetEligibility:
+                evaluateTargetEligibility()
+                participant_evaluateTargetEligibility-&gt;&gt;participant_hasCompleteTargetRef:
+                hasCompleteTargetRef()
+                participant_hasCompleteTargetRef--&gt;&gt;participant_evaluateTargetEligibility:
+                return participant_evaluateTargetEligibility-&gt;&gt;participant_getBindingFailure:
+                getBindingFailure()
+                participant_getBindingFailure--&gt;&gt;participant_evaluateTargetEligibility: return
+                participant_evaluateTargetEligibility-&gt;&gt;participant_isOperationConfirmed:
+                isOperationConfirmed()
+                participant_isOperationConfirmed--&gt;&gt;participant_evaluateTargetEligibility:
+                return
+                participant_evaluateTargetEligibility-&gt;&gt;participant_toAuthorizedTargetRef:
+                toAuthorizedTargetRef()
+                participant_toAuthorizedTargetRef--&gt;&gt;participant_evaluateTargetEligibility:
+                return
+                participant_evaluateTargetEligibility--&gt;&gt;participant_resolveAuthorizedTargetAsync:
+                return
+                participant_resolveAuthorizedTargetAsync-&gt;&gt;participant_resolveAuthorizedTargetAsync:
+                port.resolveAuthorizedTargetAsync()
+                participant_resolveAuthorizedTargetAsync--&gt;&gt;participant_resolveAuthorizedTargetAsync:
+                return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_evaluateTargetEligibility as evaluateTargetEligibility
+  participant participant_getBindingFailure as getBindingFailure
+  participant participant_hasCompleteTargetRef as hasCompleteTargetRef
+  participant participant_isOperationConfirmed as isOperationConfirmed
+  participant participant_resolveAuthorizedTargetAsync as resolveAuthorizedTargetAsync
+  participant participant_toAuthorizedTargetRef as toAuthorizedTargetRef
+  participant_resolveAuthorizedTargetAsync-&gt;&gt;participant_evaluateTargetEligibility: evaluateTargetEligibility()
+  participant_evaluateTargetEligibility-&gt;&gt;participant_hasCompleteTargetRef: hasCompleteTargetRef()
+  participant_hasCompleteTargetRef--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_getBindingFailure: getBindingFailure()
+  participant_getBindingFailure--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_isOperationConfirmed: isOperationConfirmed()
+  participant_isOperationConfirmed--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility-&gt;&gt;participant_toAuthorizedTargetRef: toAuthorizedTargetRef()
+  participant_toAuthorizedTargetRef--&gt;&gt;participant_evaluateTargetEligibility: return
+  participant_evaluateTargetEligibility--&gt;&gt;participant_resolveAuthorizedTargetAsync: return
+  participant_resolveAuthorizedTargetAsync-&gt;&gt;participant_resolveAuthorizedTargetAsync: port.resolveAuthorizedTargetAsync()
+  participant_resolveAuthorizedTargetAsync--&gt;&gt;participant_resolveAuthorizedTargetAsync: return
 </pre>
               </details>
             </article>
@@ -842,6 +1952,135 @@ sequenceDiagram
                 <code>src/features/access/domain/evaluateConnectionAccess.ts:8:14</code>
               </p>
               <p>Evaluate an existing connection without fetching or exposing credentials.</p>
+            </article>
+          </section>
+        </section>
+        <section
+          id="view-src-features-targets-application-discoverauthorizedtargetsasync-ts"
+          class="view"
+          data-view="src/features/targets/application/discoverAuthorizedTargetsAsync.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/targets/application/discoverAuthorizedTargetsAsync.ts</h2>
+            <article
+              class="item"
+              data-search="discoverAuthorizedTargetsAsync src/features/targets/application/discoverAuthorizedTargetsAsync.ts Discover provider targets and return one fail-closed eligibility decision for each host result."
+            >
+              <h3>discoverAuthorizedTargetsAsync</h3>
+              <p class="muted">
+                <code
+                  >src/features/targets/application/discoverAuthorizedTargetsAsync.ts:10:14</code
+                >
+              </p>
+              <p>
+                Discover provider targets and return one fail-closed eligibility decision for each
+                host result.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="toAuthorizedTargetRef src/features/targets/application/discoverAuthorizedTargetsAsync.ts Bind each discovered identifier back to the exact connection scope requested by the caller."
+            >
+              <h3>toAuthorizedTargetRef</h3>
+              <p class="muted">
+                <code>src/features/targets/application/discoverAuthorizedTargetsAsync.ts:24:7</code>
+              </p>
+              <p>
+                Bind each discovered identifier back to the exact connection scope requested by the
+                caller.
+              </p>
+            </article>
+          </section>
+        </section>
+        <section
+          id="view-src-features-targets-application-resolveauthorizedtargetasync-ts"
+          class="view"
+          data-view="src/features/targets/application/resolveAuthorizedTargetAsync.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/targets/application/resolveAuthorizedTargetAsync.ts</h2>
+            <article
+              class="item"
+              data-search="resolveAuthorizedTargetAsync src/features/targets/application/resolveAuthorizedTargetAsync.ts Re-resolve a selected target through the trusted host before an external effect is attempted."
+            >
+              <h3>resolveAuthorizedTargetAsync</h3>
+              <p class="muted">
+                <code>src/features/targets/application/resolveAuthorizedTargetAsync.ts:9:14</code>
+              </p>
+              <p>
+                Re-resolve a selected target through the trusted host before an external effect is
+                attempted.
+              </p>
+            </article>
+          </section>
+        </section>
+        <section
+          id="view-src-features-targets-domain-evaluatetargeteligibility-ts"
+          class="view"
+          data-view="src/features/targets/domain/evaluateTargetEligibility.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/targets/domain/evaluateTargetEligibility.ts</h2>
+            <article
+              class="item"
+              data-search="evaluateTargetEligibility src/features/targets/domain/evaluateTargetEligibility.ts Evaluate a discovered target against its exact tenant, project, environment, actor, provider, account, and operation binding."
+            >
+              <h3>evaluateTargetEligibility</h3>
+              <p class="muted">
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts:9:14</code>
+              </p>
+              <p>
+                Evaluate a discovered target against its exact tenant, project, environment, actor,
+                provider, account, and operation binding.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="hasCompleteTargetRef src/features/targets/domain/evaluateTargetEligibility.ts Reject blank identity segments so equal empty values can never produce a grant."
+            >
+              <h3>hasCompleteTargetRef</h3>
+              <p class="muted">
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts:51:7</code>
+              </p>
+              <p>Reject blank identity segments so equal empty values can never produce a grant.</p>
+            </article>
+            <article
+              class="item"
+              data-search="getBindingFailure src/features/targets/domain/evaluateTargetEligibility.ts Return the first binding dimension that differs from the caller&#39;s requested target."
+            >
+              <h3>getBindingFailure</h3>
+              <p class="muted">
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts:64:7</code>
+              </p>
+              <p>
+                Return the first binding dimension that differs from the caller&#39;s requested
+                target.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="isOperationConfirmed src/features/targets/domain/evaluateTargetEligibility.ts Require an explicit provider confirmation for the exact requested operation."
+            >
+              <h3>isOperationConfirmed</h3>
+              <p class="muted">
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts:80:7</code>
+              </p>
+              <p>Require an explicit provider confirmation for the exact requested operation.</p>
+            </article>
+            <article
+              class="item"
+              data-search="toAuthorizedTargetRef src/features/targets/domain/evaluateTargetEligibility.ts Omit mutable eligibility evidence when returning a stable selected target reference."
+            >
+              <h3>toAuthorizedTargetRef</h3>
+              <p class="muted">
+                <code>src/features/targets/domain/evaluateTargetEligibility.ts:86:7</code>
+              </p>
+              <p>
+                Omit mutable eligibility evidence when returning a stable selected target reference.
+              </p>
             </article>
           </section>
         </section>
