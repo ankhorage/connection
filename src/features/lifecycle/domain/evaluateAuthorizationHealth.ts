@@ -1,3 +1,5 @@
+import type { AuthorizationHealth, AuthorizationHealthSnapshot } from '../../../types/lifecycle.js';
+
 /*** Classify a host-confirmed external authorization without exposing credentials or restoring removed grants. */
 export const evaluateAuthorizationHealth = (
   authorization: AuthorizationHealthSnapshot,
@@ -38,20 +40,6 @@ export const evaluateAuthorizationHealth = (
   return { status: 'active' };
 };
 
-interface AuthorizationHealthSnapshot extends AuthorizedTargetRef {
-  readonly authorizationId: string;
-  readonly confirmed: boolean;
-  readonly providerStatus: 'active' | 'expired' | 'revoked' | 'reconnect-required' | 'unavailable';
-  readonly grantedScopes: readonly string[];
-}
-
-type AuthorizationHealth =
-  | {
-      readonly status:
-        'active' | 'expired' | 'revoked' | 'reconnect-required' | 'provider-unavailable';
-    }
-  | { readonly status: 'missing-scope'; readonly missingScopes: readonly string[] };
-
 /*** Require every immutable ownership dimension before treating a host snapshot as usable. */
 const hasCompleteBinding = (authorization: AuthorizationHealthSnapshot): boolean =>
   [
@@ -65,4 +53,3 @@ const hasCompleteBinding = (authorization: AuthorizationHealthSnapshot): boolean
     authorization.accountId,
     authorization.targetId,
   ].every((value) => value.trim().length > 0);
-import type { AuthorizedTargetRef } from '../../../types/target.js';

@@ -1,3 +1,11 @@
+import type {
+  RevocationDependencies,
+  RevocationOperation,
+  RevocationRecord,
+  RevocationRepositoryPort,
+  RevocationResult,
+} from '../../../types/revocation.js';
+
 /*** Reconcile one exact revocation operation through trusted persistence, provider, and credential boundaries. */
 export const reconcileRevocationAsync = async (
   dependencies: RevocationDependencies,
@@ -36,56 +44,6 @@ export const reconcileRevocationAsync = async (
   );
 };
 
-interface RevocationOperation extends AuthorizedTargetRef {
-  readonly effectId: string;
-  readonly authorizationId: string;
-}
-
-interface RevocationRecord {
-  readonly operation: RevocationOperation;
-  readonly state: 'revocation-pending' | 'remote-revoked' | 'credential-removed' | 'revoked';
-  readonly remoteEvidenceId?: string;
-  readonly terminalReceiptId?: string;
-}
-
-type RevocationResult =
-  | { readonly status: 'revocation-pending' }
-  | { readonly status: 'revoked'; readonly receipt: VerifiedRevocationReceipt };
-
-interface VerifiedRevocationReceipt extends AuthorizedTargetRef {
-  readonly effectId: string;
-  readonly authorizationId: string;
-}
-
-interface RevocationDependencies {
-  readonly repository: RevocationRepositoryPort;
-  readonly provider: TrustedProviderRevocationPort;
-  readonly credentials: TrustedCredentialRemovalPort;
-}
-
-interface RevocationRepositoryPort {
-  readonly loadAsync: (effectId: string) => Promise<RevocationRecord | null>;
-  readonly recordIntentAsync: (operation: RevocationOperation) => Promise<RevocationRecord>;
-  readonly saveAsync: (record: RevocationRecord) => Promise<RevocationRecord>;
-}
-
-interface TrustedProviderRevocationPort {
-  readonly findVerifiedEvidenceAsync: (
-    operation: RevocationOperation,
-  ) => Promise<{ readonly evidenceId: string } | null>;
-  readonly revokeAsync: (
-    operation: RevocationOperation,
-  ) => Promise<
-    { readonly kind: 'revoked'; readonly evidenceId: string } | { readonly kind: 'ambiguous' }
-  >;
-}
-
-interface TrustedCredentialRemovalPort {
-  readonly removeExactCredentialAsync: (
-    operation: RevocationOperation,
-  ) => Promise<'removed' | 'not-found'>;
-}
-
 /*** Load a durable operation before creating an intent so duplicate requests share one trusted record. */
 const loadOrRecordIntentAsync = async (
   repository: RevocationRepositoryPort,
@@ -101,7 +59,7 @@ const recordRemoteRevocationAsync = async (
   const existingEvidence = await dependencies.provider.findVerifiedEvidenceAsync(record.operation);
 
   if (existingEvidence !== null) {
-    assertEvidenceId(existingEvidence.evidenceId);
+    assertVerifiedProviderEvidence(existingEvidence, record.operation);
     return dependencies.repository.saveAsync({
       ...record,
       state: 'remote-revoked',
@@ -115,12 +73,12 @@ const recordRemoteRevocationAsync = async (
     return null;
   }
 
-  assertEvidenceId(result.evidenceId);
+  assertVerifiedProviderEvidence(result.evidence, record.operation);
 
   return dependencies.repository.saveAsync({
     ...record,
     state: 'remote-revoked',
-    remoteEvidenceId: result.evidenceId,
+    remoteEvidenceId: result.evidence.evidenceId,
   });
 };
 
@@ -197,6 +155,15 @@ const assertEvidenceId = (evidenceId: string): void => {
   }
 };
 
+/*** Reject provider evidence unless it is explicitly bound to the same durable revocation operation. */
+const assertVerifiedProviderEvidence = (
+  evidence: { readonly evidenceId: string; readonly operation: RevocationOperation },
+  operation: RevocationOperation,
+): void => {
+  assertEvidenceId(evidence.evidenceId);
+  assertExactOperation(evidence.operation, operation);
+};
+
 /*** Expose a receipt only after the trusted record has reached its terminal state. */
 const toVerifiedReceipt = (
   record: RevocationRecord,
@@ -240,4 +207,3 @@ const toVerifiedReceipt = (
     },
   };
 };
-import type { AuthorizedTargetRef } from '../../../types/target.js';

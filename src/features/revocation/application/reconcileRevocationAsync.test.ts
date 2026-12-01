@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { reconcileRevocationAsync } from './reconcileRevocationAsync.js';
+import { reconcileRevocationAsync } from '../../../index.js';
 
 const operation = {
   effectId: 'effect-1',
@@ -24,7 +24,7 @@ interface TestRecord {
 
 interface FixtureOptions {
   readonly record?: TestRecord;
-  readonly evidence?: string | null;
+  readonly evidence?: { readonly evidenceId: string; readonly operation: typeof operation } | null;
   readonly revokeResult?: 'revoked' | 'ambiguous';
   readonly removalFailure?: Error;
 }
@@ -72,18 +72,16 @@ const createProvider = (
   state: FixtureState,
   options?: FixtureOptions,
 ): Parameters<typeof reconcileRevocationAsync>[0]['provider'] => ({
-  findVerifiedEvidenceAsync: () =>
-    Promise.resolve(
-      options?.evidence === undefined || options.evidence === null
-        ? null
-        : { evidenceId: options.evidence },
-    ),
+  findVerifiedEvidenceAsync: () => Promise.resolve(options?.evidence ?? null),
   revokeAsync: () => {
     state.calls.revoke += 1;
     return Promise.resolve(
       options?.revokeResult === 'ambiguous'
         ? { kind: 'ambiguous' as const }
-        : { kind: 'revoked' as const, evidenceId: 'provider-evidence-1' },
+        : {
+            kind: 'revoked' as const,
+            evidence: { evidenceId: 'provider-evidence-1', operation },
+          },
     );
   },
 });
@@ -172,13 +170,31 @@ describe('remote-revocation recovery', () => {
   it('recovers a remote-success crash window from trusted provider evidence without replaying revoke', async () => {
     const fixture = createDependencies({
       record: { operation, state: 'revocation-pending' },
-      evidence: 'provider-evidence-1',
+      evidence: { evidenceId: 'provider-evidence-1', operation },
     });
 
     expect(await reconcileRevocationAsync(fixture.dependencies, operation)).toMatchObject({
       status: 'revoked',
     });
     expect(fixture.calls).toEqual({ revoke: 0, remove: 1 });
+  });
+});
+
+describe('provider evidence provenance', () => {
+  it('rejects evidence bound to another exact operation before credential deletion', async () => {
+    const fixture = createDependencies({
+      record: { operation, state: 'revocation-pending' },
+      evidence: {
+        evidenceId: 'provider-evidence-1',
+        operation: { ...operation, targetId: 'another-target' },
+      },
+    });
+
+    await expectRevocationFailureAsync(
+      reconcileRevocationAsync(fixture.dependencies, operation),
+      'does not match',
+    );
+    expect(fixture.calls).toEqual({ revoke: 0, remove: 0 });
   });
 });
 

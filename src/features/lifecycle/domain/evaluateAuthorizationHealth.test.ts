@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { evaluateAuthorizationHealth } from './evaluateAuthorizationHealth.js';
+import { evaluateAuthorizationHealth } from '../../../index.js';
 
 const activeAuthorization = {
   tenantId: 'tenant-1',
